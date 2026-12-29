@@ -43,12 +43,13 @@ Build, validate and install a modular private ChatGPT Workflow Manager plugin wi
 - Plugin Creator's returned source was copied into this feature branch.
 - User verified five-module registry discovery in ChatGPT web and desktop.
 - Current implementation branch: feature/workflow-manager-v0.1.
+- User-approved fast-forward integration into main completed; implementation is now on main.
 
 ## Current checkpoint
 Plugin ID: plugins_6b33a684ab38819197166667addf3e1a
 Release ID: splugrel_6b33a685fa1881918caef9df87408c15
 Plugin URL: https://chatgpt.com/plugins/plugins_6b33a684ab38819197166667addf3e1a
-Current source checkpoint before recording the client tests: 13d114de5651d64fa9eaabab86918852947ade14f7dc2df413bf1c69f3f65815
+Source checkpoint integrated into main before this handoff-maintenance commit: 968544cd500b707db4957ff3292766ced24bbd13f7c05cbbd8635ff1f1d06a87
 
 ## Next action
 Exercise each operational module with a focused, low-risk smoke test. Keep the goal active until those workflows and their boundaries have been tested.
