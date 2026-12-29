@@ -14,9 +14,10 @@ Build, validate and install a modular private ChatGPT Workflow Manager plugin wi
 - [x] Private personal plugin is created; plugin ID and release URL are recorded.
 - [x] Plugin Creator confirms all five skills and references are ingested, with no missing or size-limited files.
 - [x] Plugin source is synchronized to the feature branch.
-- [ ] User verifies explicit plugin invocation in a fresh regular ChatGPT web conversation.
-- [ ] User verifies desktop operation separately, or records that the desktop client does not expose the plugin.
+- [x] User verifies plugin invocation and five-module registry discovery in a fresh regular ChatGPT web conversation.
+- [x] User verifies plugin invocation and five-module registry discovery separately in the ChatGPT desktop app.
 - [x] Regression matrix documents file-transfer boundaries and protected project branch rules.
+- [ ] End-to-end action tests for File Transfer, Project Continuity, Goal Manager and Workflow Authoring are exercised individually.
 
 ## Constraints
 - Keep the plugin private; no public directory submission.
@@ -31,22 +32,23 @@ Build, validate and install a modular private ChatGPT Workflow Manager plugin wi
 ## Validation
 - Local command: `python -m unittest discover -s tests -v` — 5 tests passed.
 - Local command: `python tests/validate_plugin.py` — manifest, app binding, skills, module contract and registry passed.
-- Plugin Creator file listing: 15 paths including five SKILL.md files and their references; missing_paths and size_limited_paths were empty.
+- Plugin Creator file listing: 15 paths, including five SKILL.md files, six reference files, manifests and compatibility metadata; missing_paths and size_limited_paths were empty.
 - Plugin metadata: scope USER, discoverability PRIVATE, version 0.1.0.
-- Client activation is not verifiable by repository or Plugin Creator tools; it requires a user-side check.
+- User manually invoked the installed plugin in regular ChatGPT web and desktop; both returned the same five-module registry. Web listed the dispatcher first; desktop listed it last. Both results confirmed discovery, not end-to-end module actions.
 
 ## Progress
 - Architecture approved 2026-12-29.
 - Plugin source and workflows implemented.
 - Private plugin created and stored files inspected.
 - Plugin Creator's returned source was copied into this feature branch.
+- User verified five-module registry discovery in ChatGPT web and desktop.
 - Current implementation branch: feature/workflow-manager-v0.1.
 
 ## Current checkpoint
 Plugin ID: plugins_6b33a684ab38819197166667addf3e1a
 Release ID: splugrel_6b33a685fa1881918caef9df87408c15
 Plugin URL: https://chatgpt.com/plugins/plugins_6b33a684ab38819197166667addf3e1a
-Current source checkpoint before this documentation/test sync: 910d7682e4d32834ea8ba31f5e585f4511974b6c9acc749958ed698bcf889727
+Current source checkpoint before recording the client tests: 13d114de5651d64fa9eaabab86918852947ade14f7dc2df413bf1c69f3f65815
 
 ## Next action
-Verify the plugin opens and activates in a fresh regular ChatGPT web conversation; then test desktop separately. Record observed results before marking the goal complete.
+Exercise each operational module with a focused, low-risk smoke test. Keep the goal active until those workflows and their boundaries have been tested.

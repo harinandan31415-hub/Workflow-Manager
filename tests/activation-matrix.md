@@ -23,3 +23,17 @@ These are manual conversational acceptance scenarios. Structural tests do not pr
 - Glasshouse: verify the intended branch before edits.
 - ChatGPT-File-Transfer is never a project context registry.
 - Web and desktop compatibility are tested separately.
+
+
+## User-observed client smoke test — 2026-12-29
+
+Prompt in ChatGPT web and desktop: invoke the installed Workflow Manager plugin and request all available workflows.
+
+Observed in both clients:
+- The plugin was invoked successfully.
+- The response listed the same five registered modules: Workflow Manager Core, File Transfer Manager, Project Continuity, Goal Manager and Workflow Authoring.
+- Web placed the Core dispatcher first; desktop placed it last. This is a presentation-order difference, not a registry mismatch.
+
+Evidence scope:
+- Confirms plugin invocation and registry discovery in both clients for this account.
+- Does not yet verify each module's operational actions, GitHub write behavior, file transfer, goal lifecycle or enforcement of protected-branch rules.

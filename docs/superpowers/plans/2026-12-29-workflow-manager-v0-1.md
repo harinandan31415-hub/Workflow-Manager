@@ -92,11 +92,11 @@
 **Consumes:** Installed private plugin and exact plugin URL.
 **Produces:** Evidence for web and desktop compatibility.
 
-- [ ] Test explicit invocation in a fresh regular ChatGPT web conversation.
+- [x] User tested explicit plugin invocation and registry discovery in a fresh regular ChatGPT web conversation; all five modules were returned.
 - [ ] Test natural-language invocation of each module.
 - [ ] Test transfer-repository separation, branch protections and verified goal completion.
-- [ ] Test desktop independently; do not infer compatibility from web.
-- [x] Update done criteria only when evidence verifies them; leave web/desktop activation tests pending.
+- [x] User tested plugin invocation and registry discovery in the ChatGPT desktop app independently; all five modules were returned.
+- [x] Update done criteria from user-provided web and desktop discovery evidence; leave operational module tests pending.
 - [x] Commit validation evidence and final handoff.
 
 ## Review Notes
@@ -113,4 +113,4 @@ Tasks 1–4 are implemented and recorded. Local verification output:
 - JSON manifest checks passed.
 - `unzip -t workflow-manager-plugin-v0.1.zip`: archive passed with no compression errors.
 
-Private plugin was created and its stored skills and references were inspected. The plugin URL and release IDs are recorded in docs/SESSION_HANDOFF.md. Task 5's user-side ChatGPT web and desktop activation scenarios remain pending and must not be inferred from packaging success.
+Private plugin was created and its stored skills and references were inspected. The plugin URL and release IDs are recorded in docs/SESSION_HANDOFF.md. The user confirmed five-module registry discovery in regular ChatGPT web and desktop. Individual operational module actions and protected-boundary smoke tests remain pending.
