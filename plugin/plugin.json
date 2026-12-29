@@ -1,28 +1,35 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "workflow-manager",
-  "version": "0.1.0",
-  "description": "A modular private ChatGPT plugin for discovering and running reusable workflows, including file transfer, GitHub project continuity and goal management.",
   "author": {
-    "name": "Workflow Manager"
+    "email": "harinandanm@christnagarschoolicse.edu.in",
+    "name": "Harinandan M"
   },
-  "keywords": ["workflows", "github", "productivity", "project-continuity", "goals"],
+  "description": "A modular private ChatGPT plugin for discovering and running reusable workflows, including file transfer, GitHub project continuity and goal management.",
   "extensions": {
     "com.openai": {
+      "apps": "./.app.json",
       "interface": {
-        "displayName": "Workflow Manager",
-        "shortDescription": "Reusable ChatGPT workflows",
-        "longDescription": "A modular manager for reusable workflows in regular ChatGPT conversations. It includes file transfer, GitHub-backed project continuity, goal management and a framework for adding future workflow modules.",
-        "developerName": "Workflow Manager",
-        "category": "Productivity",
         "capabilities": [],
+        "category": "Productivity",
         "defaultPrompt": [
           "Help me choose and run a workflow.",
           "Let's continue with a project from GitHub.",
           "Help me add a new workflow module."
-        ]
-      },
-      "apps": "./.app.json"
+        ],
+        "developerName": "Harinandan M",
+        "displayName": "Workflow Manager",
+        "longDescription": "A modular manager for reusable workflows in regular ChatGPT conversations. It includes file transfer, GitHub-backed project continuity, goal management and a framework for adding future workflow modules.",
+        "shortDescription": "Reusable ChatGPT workflows"
+      }
     }
-  }
+  },
+  "keywords": [
+    "workflows",
+    "github",
+    "productivity",
+    "project-continuity",
+    "goals"
+  ],
+  "name": "workflow-manager",
+  "version": "0.1.0"
 }
