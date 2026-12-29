@@ -35,13 +35,13 @@
 **Consumes:** Approved architecture.
 **Produces:** Valid plugin manifest, GitHub dependency declaration and local validation command.
 
-- [ ] Write validator checks for manifest schema/name/version, display metadata, app dependency path and ID, unique skill names, frontmatter and module directories.
-- [ ] Run python tests/validate_plugin.py and confirm expected failure while the package is absent.
-- [ ] Create Agent Plugins 1.0 manifest with name workflow-manager, version 0.1.0, display name Workflow Manager, Productivity category and a short description under 30 characters.
-- [ ] Add .app.json with the exact existing GitHub connector ID and reference it in extensions.com.openai.apps.
-- [ ] Add agent metadata with implicit invocation enabled; do not restrict supported products.
-- [ ] Run validator to confirm manifest and binding checks pass.
-- [ ] Commit package foundation and tests.
+- [x] Write validator checks for manifest schema/name/version, display metadata, app dependency path and ID, unique skill names, frontmatter and module directories.
+- [x] Run python tests/validate_plugin.py and confirm expected failure while the package is absent.
+- [x] Create Agent Plugins 1.0 manifest with name workflow-manager, version 0.1.0, display name Workflow Manager, Productivity category and a short description under 30 characters.
+- [x] Add .app.json with the exact existing GitHub connector ID and reference it in extensions.com.openai.apps.
+- [x] Add agent metadata with implicit invocation enabled; do not restrict supported products.
+- [x] Run validator to confirm manifest and binding checks pass.
+- [x] Commit package foundation and tests.
 
 ### Task 2: Dispatcher and shared contract
 
@@ -50,11 +50,11 @@
 **Consumes:** Task 1 package layout.
 **Produces:** Dispatcher behavior and canonical module registry.
 
-- [ ] Add cases for explicit invocation, aliases, unrelated requests, ambiguous routing and multi-module requests.
-- [ ] Implement dispatcher with module responsibilities and activation rules.
-- [ ] Ensure each module has one owner and stable skill path.
-- [ ] Validate registry entries against actual module directories.
-- [ ] Commit dispatcher and shared contract.
+- [x] Add cases for explicit invocation, aliases, unrelated requests, ambiguous routing and multi-module requests.
+- [x] Implement dispatcher with module responsibilities and activation rules.
+- [x] Ensure each module has one owner and stable skill path.
+- [x] Validate registry entries against actual module directories.
+- [x] Commit dispatcher and shared contract.
 
 ### Task 3: Initial workflow modules
 
@@ -63,13 +63,13 @@
 **Consumes:** Task 2 contract and registry.
 **Produces:** Four independent workflow modules.
 
-- [ ] Add activation and regression cases for all modules.
-- [ ] Implement File Transfer with Incoming-only intake, preservation of originals and destination verification.
-- [ ] Implement Project Continuity with live branch/HEAD/PR/CI checks, standard context-file retrieval and protected branch rules.
-- [ ] Implement Goal Manager with objective, measurable done criteria, constraints, validation, progress, checkpoint and next action; support set/status/pause/resume/change/verified completion.
-- [ ] Implement Workflow Authoring using the shared contract and registry update procedure.
-- [ ] Run validator and regression checks; fix missing activation or boundary cases.
-- [ ] Commit workflow modules.
+- [x] Add activation and regression cases for all modules.
+- [x] Implement File Transfer with Incoming-only intake, preservation of originals and destination verification.
+- [x] Implement Project Continuity with live branch/HEAD/PR/CI checks, standard context-file retrieval and protected branch rules.
+- [x] Implement Goal Manager with objective, measurable done criteria, constraints, validation, progress, checkpoint and next action; support set/status/pause/resume/change/verified completion.
+- [x] Implement Workflow Authoring using the shared contract and registry update procedure.
+- [x] Run validator and regression checks; fix missing activation or boundary cases.
+- [x] Commit workflow modules.
 
 ### Task 4: Package and install private plugin
 
@@ -78,12 +78,12 @@
 **Consumes:** Complete package from Tasks 1–3.
 **Produces:** Private plugin URL, plugin ID, release ID and component listing.
 
-- [ ] Run validator and inspect archive contents, manifest and references.
-- [ ] Create private plugin from the archive using Plugin Creator.
-- [ ] Verify plugin identity, private scope, URL, release ID and status.
-- [ ] List plugin files and confirm dispatcher, four modules, manifest and app dependency.
-- [ ] Record diagnostics and integration limitations accurately.
-- [ ] Commit release metadata and handoff updates.
+- [x] Run validator and inspect archive contents, manifest and references.
+- [x] Create private plugin from the archive using Plugin Creator.
+- [x] Verify plugin identity, private scope, URL, release ID and status.
+- [x] List plugin files and confirm dispatcher, four modules, manifest and app dependency.
+- [x] Record diagnostics and integration limitations accurately.
+- [x] Commit release metadata and handoff updates.
 
 ### Task 5: Activation and client acceptance
 
@@ -96,10 +96,21 @@
 - [ ] Test natural-language invocation of each module.
 - [ ] Test transfer-repository separation, branch protections and verified goal completion.
 - [ ] Test desktop independently; do not infer compatibility from web.
-- [ ] Update done criteria only when evidence verifies them; leave untested criteria pending.
-- [ ] Commit validation evidence and final handoff.
+- [x] Update done criteria only when evidence verifies them; leave web/desktop activation tests pending.
+- [x] Commit validation evidence and final handoff.
 
 ## Review Notes
 - The GitHub connector supports repository and file operations but does not expose repository creation in its current tool set; the target repository already exists and is writable.
 - No subagent-dispatch tool is exposed in this execution environment, so native task-by-task implementation is the available route.
 - Successful plugin creation alone does not prove end-user availability.
+
+
+## Execution checkpoint — 2026-12-29
+
+Tasks 1–4 are implemented and recorded. Local verification output:
+- `python -m unittest discover -s tests -v`: 5 tests passed.
+- `python tests/validate_plugin.py`: structural validation passed.
+- JSON manifest checks passed.
+- `unzip -t workflow-manager-plugin-v0.1.zip`: archive passed with no compression errors.
+
+Private plugin was created and its stored skills and references were inspected. The plugin URL and release IDs are recorded in docs/SESSION_HANDOFF.md. Task 5's user-side ChatGPT web and desktop activation scenarios remain pending and must not be inferred from packaging success.
