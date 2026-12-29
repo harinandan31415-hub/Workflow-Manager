@@ -1,0 +1,6 @@
+interface:
+  display_name: Workflow Manager
+  short_description: Reusable ChatGPT workflows
+  default_prompt: Help me choose and run one of my workflows.
+policy:
+  allow_implicit_invocation: true
