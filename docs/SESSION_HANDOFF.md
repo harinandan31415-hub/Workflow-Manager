@@ -27,7 +27,7 @@ Updated: 2026-12-29
 
 ## Plugin verification evidence
 - Plugin Creator returned status created.
-- Stored file listing includes plugin.json, .app.json, agents/openai.yaml, five SKILL.md files and the four module references, plus generated compatibility manifest.
+- Stored file listing includes plugin.json, .app.json, agents/openai.yaml, five SKILL.md files and five module reference files, plus generated compatibility manifest.
 - No missing paths or size-limited paths.
 - The exact GitHub app connector ID is present in .app.json; no credentials were packaged.
 - Plugin Creator source files were synchronized to plugin/ in this feature branch.
