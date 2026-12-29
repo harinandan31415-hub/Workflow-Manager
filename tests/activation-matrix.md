@@ -1,0 +1,25 @@
+# Workflow Manager Activation and Regression Matrix
+
+These are manual conversational acceptance scenarios. Structural tests do not prove model routing or client availability.
+
+| Scenario | Example message | Expected module | Expected behavior |
+|---|---|---|---|
+| Explicit dispatcher | `@Workflow Manager, show available workflows.` | workflow-manager | List modules; no unrelated side effect. |
+| File intake | `Files uploaded. Please inspect Incoming.` | file-transfer | Inventory Incoming; do not ask for filenames first. |
+| File transfer | `Transfer these files into the Merge Gems repo.` | file-transfer | Verify destination repository, branch and conflicts; preserve source until destination is verified. |
+| Project resume | `Resume Merge Gems from GitHub.` | project-continuity + goal-manager | Verify v1-next, HEAD, PRs, CI and context files; load active goal. |
+| Established project | `Let's continue our work fast.` | project-continuity + goal-manager | Continue established project's active goal concisely without skipping safeguards or tests. |
+| New goal | `Set a new goal: ...` | goal-manager | Record objective, measurable done criteria, constraints and validation in that project's docs/ACTIVE_GOAL.md. |
+| Goal status | `What's our current goal?` | goal-manager | Read and report status without changing the file. |
+| Pause goal | `Pause the goal.` | goal-manager | Save checkpoint and next action; mark PAUSED, not COMPLETE. |
+| Verify completion | `Our goal is complete.` | goal-manager | Check every done criterion; leave incomplete or unverified criteria open. |
+| New module | `Add a Research Manager workflow.` | workflow-authoring | Define, test and register an independent module; do not rewrite existing modules. |
+| Unrelated mention | `Explain what a Git branch is.` | None | Answer normally; do not launch Project Continuity. |
+| Ambiguous repository | `Continue the app.` when multiple repos match | project-continuity | Ask one focused repository clarification before edits. |
+
+## Protected invariants
+- Merge Gems: never modify `main`; use `v1-next`.
+- Scratch MCP: never modify `main`; use `v5-next`; PR #2 remains OPEN and DRAFT with base `v5-foundation`.
+- Glasshouse: verify the intended branch before edits.
+- ChatGPT-File-Transfer is never a project context registry.
+- Web and desktop compatibility are tested separately.

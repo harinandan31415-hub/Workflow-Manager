@@ -2,37 +2,43 @@
 
 Updated: 2026-12-29
 
-## Current state
-- Private repository: https://github.com/harinandan31415-hub/Workflow-Manager
-- Default branch: main
-- Starting HEAD: 14b011ec76606e7eaaf52875fd4f31b200768ede55b3f1ab272e98d8ecc1eba6
-- Approved architecture: private skills plugin with central dispatcher and separate workflow modules, reusing the existing GitHub app.
-- No plugin code or release has been created yet.
+## Repository and branch
+- Repository: https://github.com/harinandan31415-hub/Workflow-Manager
+- Default branch: main (left unchanged during implementation)
+- Implementation branch: feature/workflow-manager-v0.1
+- Current source checkpoint before this handoff/test commit: 910d7682e4d32834ea8ba31f5e585f4511974b6c9acc749958ed698bcf889727
+- Visibility: private
 
-## Approved scope
-- Workflow Manager Core
-- File Transfer Manager
-- Project Continuity
-- Goal Manager
-- Workflow Authoring
-- Future modules added through a shared contract and registry.
+## Plugin release
+- Name: Workflow Manager
+- Version: 0.1.0
+- Plugin ID: plugins_6b33a684ab38819197166667addf3e1a
+- Release ID: splugrel_6b33a685fa1881918caef9df87408c15
+- URL: https://chatgpt.com/plugins/plugins_6b33a684ab38819197166667addf3e1a
+- Scope: USER
+- Discoverability: PRIVATE
 
-## Boundaries
-- Workflow Manager repository stores plugin source and shared workflow definitions.
-- Each project repository stores its own project context and active goal.
-- ChatGPT-File-Transfer remains exclusively a file-transfer repository.
-- Preserve Merge Gems, Scratch MCP and Glasshouse branch rules in AI_CONTEXT.md.
+## Implemented modules
+1. workflow-manager — central dispatcher and shared rules.
+2. file-transfer — ChatGPT-File-Transfer intake and verified transfers.
+3. project-continuity — live GitHub project resume and handoff workflow.
+4. goal-manager — one active goal per project and lifecycle operations.
+5. workflow-authoring — shared contract, tests and registry process for future modules.
 
-## Decisions
-- Skills-based first release; no hosted MCP server yet.
-- Existing GitHub app dependency, no credentials.
-- Source commit and installed-plugin release are separate.
-- Bundled-skill availability and the GitHub app binding must be tested on the user's Free account.
+## Plugin verification evidence
+- Plugin Creator returned status created.
+- Stored file listing includes plugin.json, .app.json, agents/openai.yaml, five SKILL.md files and the four module references, plus generated compatibility manifest.
+- No missing paths or size-limited paths.
+- The exact GitHub app connector ID is present in .app.json; no credentials were packaged.
+- Plugin Creator source files were synchronized to plugin/ in this feature branch.
+- Local validation: 5 Python unit tests passed; validator reported structural validation PASSED.
+- Activation in regular ChatGPT web and desktop has not been exercised; the user must verify in those clients.
 
-## Validation
-- Private repo, permissions, default branch and initial HEAD verified.
-- Architecture and implementation plan are documentation-only changes.
-- Plugin packaging, file validation, app binding, web activation and desktop activation remain untested.
+## Important boundaries
+- Workflow Manager source and modules live here.
+- Project state remains in each project's own repository.
+- ChatGPT-File-Transfer remains exclusively for file exchange.
+- Merge Gems only v1-next; Scratch MCP only v5-next and PR #2 remains OPEN + DRAFT, base v5-foundation; verify Glasshouse's intended branch before edits.
 
 ## Next action
-Review docs/superpowers/plans/2026-12-29-workflow-manager-v0-1.md. After approval, implement and validate the package, create the private plugin, then test web and desktop use.
+Open the private plugin link in regular ChatGPT web, start a fresh conversation, explicitly invoke @Workflow Manager and test one workflow. Test desktop separately. Record observed outcomes in docs/ACTIVE_GOAL.md and this file before closing the goal.
