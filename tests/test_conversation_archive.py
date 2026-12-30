@@ -27,7 +27,7 @@ class ConversationArchiveContractTests(unittest.TestCase):
         content = ARCHIVE_SKILL.read_text(encoding="utf-8")
         for required in (
             "cannot press Ctrl+P",
-            "cannot",
+            "local Python",
             "Merge Gems must remain on v1-next",
             "Scratch MCP on v5-next",
             "Never write to a branch prohibited",
@@ -39,7 +39,7 @@ class ConversationArchiveContractTests(unittest.TestCase):
     def test_transcript_is_verified_before_being_reported_as_archived(self):
         content = ARCHIVE_SKILL.read_text(encoding="utf-8")
         self.assertIn("fetch the exact file", content)
-        self.assertIn("saved content", content)
+        self.assertIn("verify its contents", content)
 
 
 if __import__("__main__").__name__ == "__main__":
