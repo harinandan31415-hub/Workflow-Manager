@@ -40,7 +40,3 @@ class ConversationArchiveContractTests(unittest.TestCase):
         content = ARCHIVE_SKILL.read_text(encoding="utf-8")
         self.assertIn("fetch the exact file", content)
         self.assertIn("verify its contents", content)
-
-
-if __import__("__main__").__name__ == "__main__":
-    unittest.main()
