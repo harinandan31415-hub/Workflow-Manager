@@ -1,7 +1,7 @@
 # Workflow Manager — Architecture and Design
 
-Date: 2026-12-29
-Status: Approved
+Date: 2026-12-30
+Status: Approved; Conversation Archive extension added.
 
 ## Intent
 Create one expandable private plugin that makes reusable workflows available in ordinary ChatGPT conversations. The aim is to avoid copying long instructions between chats and provide one consistent entry point for future workflows.
@@ -12,17 +12,19 @@ Create one expandable private plugin that makes reusable workflows available in 
 - Reuse the already-connected GitHub app.
 - Make new modules inexpensive to add, test and release.
 - Keep durable project state in each project's own GitHub repository.
+- Preserve useful conversation history across context-window rollovers without treating old transcripts as live project state.
 
 ## Non-goals
 - Do not make model context infinite or promise background execution.
-- Do not turn ChatGPT-File-Transfer into a project registry.
+- Do not make the plugin operate the browser print dialog, access local folders or execute local Python programs without a verified tool.
+- Do not turn ChatGPT-File-Transfer into a project registry or conversation archive store.
 - Do not create one monolithic skill.
 - Do not add a hosted MCP backend until a concrete need exists.
 - Do not publish publicly; initial discoverability is private.
 
 ## Approaches considered
 1. Selected: private skills plugin with existing GitHub app dependency. This is the smallest design that separates reusable instructions from project state and avoids new hosting.
-2. Cloud-hosted MCP application. Deferred until server-side state, custom tools or interactive views justify deployment and authentication complexity.
+2. Cloud-hosted MCP application. Deferred until server-side state, custom tools or interactive views justify it.
 3. Custom Instructions only. Rejected as the primary solution because of the character limit and lack of modular installation. Custom Instructions remain the global preference and safety layer.
 
 ## Architecture
@@ -34,6 +36,7 @@ Create one expandable private plugin that makes reusable workflows available in 
 - plugin/skills/project-continuity/SKILL.md: project resumption and session handoff.
 - plugin/skills/goal-manager/SKILL.md: goal lifecycle.
 - plugin/skills/workflow-authoring/SKILL.md: future workflow creation.
+- plugin/skills/conversation-archive/SKILL.md: full-chat archival and context rollover.
 - Each skill may contain its own references directory.
 
 The source repository's core/WORKFLOW_CONTRACT.md defines the module contract. core/REGISTRY.md stores module identity, activation signals, dependencies and responsibility. core/SHARED_RULES.md defines evidence, Git and data-boundary rules.
@@ -43,8 +46,10 @@ The plugin dependency references connector_76869538009648d5b282a4bb21c3d157, sup
 
 ## State boundaries
 - Workflow Manager repository: plugin source, shared conventions, registry, tests and releases.
-- Individual project repositories: project architecture, active goals and session handoffs.
-- ChatGPT-File-Transfer: files temporarily uploaded for transfer when direct uploads are blocked.
+- Individual project repositories: architecture, active goals, session handoffs and historical chat archives.
+- ChatGPT-File-Transfer: files temporarily uploaded for transfer when direct uploads are blocked; never project context or chat archives.
+- Local PDFs folder: user's original exported conversation PDFs.
+- Local Python utility: user-operated conversion from PDF to Markdown.
 - Current conversation: temporary working context.
 
 ## Standard module contract
@@ -55,10 +60,10 @@ Every module defines identity, purpose, activation, required inputs, dependencie
 Recognizes explicit invocation and natural-language aliases, selects the relevant module, sequences multi-module requests and avoids unrelated activation. Ask one focused question only when ambiguity materially changes an action.
 
 ### File Transfer Manager
-Uses only ChatGPT-File-Transfer/Incoming for uploads. Inspects incoming files, handles supported formats, transfers to the correct project repository when authorized, verifies destination content and preserves originals until verification. The transfer repository never becomes a project registry.
+Uses only ChatGPT-File-Transfer/Incoming for uploads. Inspects incoming files, handles supported formats, transfers to the correct project repository when authorized, verifies destination content and preserves originals until verification. The transfer repository never becomes a project registry or archive store.
 
 ### Project Continuity
-Identifies the repository, verifies intended branch, HEAD, PRs and CI, reads AI_CONTEXT.md, docs/ACTIVE_GOAL.md and docs/SESSION_HANDOFF.md when present, then inspects only relevant files. Obeys branch and PR restrictions. During substantial work, updates the active goal and handoff, distinguishing documentation-only commits from code changes.
+Identifies the repository, verifies intended branch, HEAD, PRs and CI, reads AI_CONTEXT.md, docs/ACTIVE_GOAL.md and docs/SESSION_HANDOFF.md when present, then inspects only relevant files. It consults only relevant chat archives for historical decisions after reading the live context files. It obeys branch and PR restrictions. During substantial work, updates the active goal and handoff, distinguishing documentation-only commits from code changes.
 
 ### Goal Manager
 Keeps one active goal per project unless requested otherwise. Each goal records objective, measurable done criteria, constraints, validation, progress, checkpoint and next action. Supports set, status, pause, resume, change and verified completion. Never marks a goal complete before checking every done criterion.
@@ -66,25 +71,32 @@ Keeps one active goal per project unless requested otherwise. Each goal records 
 ### Workflow Authoring
 Creates new modules using the shared contract, unique skill names, activation rules, dependencies, tests and registry updates. New modules must not silently alter unrelated workflows.
 
+### Conversation Archive
+Supports a rollover loop: export the full current chat to PDF with Ctrl+P into the user's local PDFs folder; run the user's local Python PDF-to-Markdown converter; inspect the resulting Markdown for completeness and remove secrets; add the Markdown transcript under docs/chat-archives/ in the project repository; move the chat into the corresponding ChatGPT Project; then start a new chat with the established project-resume prompt followed by the fast continuation prompt. The user performs local export and conversion manually. Use main only if allowed by the project's rules; never violate a protected branch or PR constraint. Archives supplement, but never replace, live project context.
+
 ## Invocation examples
 - @Workflow Manager — inspect Incoming.
 - @Workflow Manager — let's continue with Merge Gems.
 - Let's continue with Merge Gems.
 - Let's continue our work fast.
+- Archive this conversation for Merge Gems.
+- Export this chat before we switch conversations.
 - Set a new goal: ...
 - What's our current goal?
 - Pause the goal.
 - Add a workflow for research synthesis.
 
 ## Risks and compatibility
-Bundled-skill availability, GitHub app binding and client compatibility must be tested on the user's Free account. Desktop and web are separate acceptance checks. A source commit does not update the installed plugin automatically. The GitHub connector may not expose every GitHub or binary-file operation; workflows must report unavailable operations rather than invent success.
+Bundled-skill availability, GitHub app binding and client compatibility must be tested on the user's Free account. Desktop and web are separate acceptance checks. A source commit does not update the installed plugin automatically. The GitHub connector may not expose every GitHub or binary-file operation; workflows must report unavailable operations rather than invent success. The plugin cannot operate the local Ctrl+P/PDF/Python workflow and must not claim those steps happened unless the user confirms them.
 
 ## Acceptance criteria
 1. A private plugin is created and the exact returned URL opens it.
-2. The package contains one dispatcher and four workflow modules.
+2. The package contains one dispatcher and five workflow modules.
 3. The exact GitHub app dependency is present without credentials.
 4. The validator passes manifest, skill, registry and dependency checks.
 5. Plugin Creator confirms expected files and components.
 6. The user can invoke the plugin in regular ChatGPT web, subject to account eligibility; desktop is tested separately.
-7. The three original workflows and future authoring are separate modules.
+7. The original operational workflows remain separate modules.
 8. Project context and file-transfer boundaries are preserved.
+9. Conversation Archive documents the complete Ctrl+P → local PDF → local Python → Markdown → project repository → ChatGPT Project rollover path.
+10. Archive filing respects each repository's live branch and PR restrictions; historical transcripts never override current project state.
