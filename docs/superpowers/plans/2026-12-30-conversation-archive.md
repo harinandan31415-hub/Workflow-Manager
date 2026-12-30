@@ -4,7 +4,7 @@
 
 **Architecture:** Add a Conversation Archive skill, route it through the dispatcher, update Project Continuity so it reads archives selectively after live project context, and update shared policy, registry, tests and release metadata.
 
-**Constraints**
+## Constraints
 - Keep all source changes on feature/workflow-manager-v0.1 until the user explicitly chooses integration.
 - Do not write this Workflow Manager extension to main.
 - The user operates Ctrl+P, the local PDFs folder and the local Python conversion tool.
@@ -13,20 +13,22 @@
 - Do not store secrets or claim local conversion is complete without evidence.
 
 ## Tasks
-- [x] Define the six-step context rollover process and authority boundaries.
+- [x] Define the rollover process and authority boundaries.
 - [x] Add Conversation Archive as an independent skill and register it.
-- [x] Route archive requests from the central dispatcher.
-- [x] Update Project Continuity to consult only relevant historical transcripts.
+- [x] Route archive requests through the dispatcher.
+- [x] Update Project Continuity to consult relevant historical transcripts only after live context.
 - [x] Update shared contract, architecture and project context.
 - [x] Add manual activation and regression scenarios.
-- [x] Add a unit test for archive-workflow invariants.
-- [ ] Run all Python unit tests and the structural package validator from a local checkout.
-- [ ] Commit source and documentation changes to feature/workflow-manager-v0.1.
-- [ ] Update the private installed plugin to version 0.2.0 and verify all six skills were ingested.
-- [ ] User performs a full archive rollover smoke test and confirms web/desktop discovery.
+- [x] Add unit tests for archive-workflow invariants.
+- [x] Run all eight test methods (five existing validator cases and three new archive cases); all passed when invoked directly.
+- [x] Run the structural package validator; passed.
+- [x] Commit source and documentation changes to feature/workflow-manager-v0.1.
+- [x] Update the private installed plugin to version 0.2.0; verify six skills, no missing files and no size-limited files.
+- [ ] User performs a full archive rollover smoke test and confirms six-module web/desktop discovery.
 
 ## Validation expectations
-- Unit tests and structural validator must pass on the exact source checkpoint.
-- Inspect changed files and commit metadata after the GitHub write.
-- Confirm the feature branch moved by fast-forward from the recorded parent; main remains unchanged.
-- Confirm Plugin Creator's returned release ID and file listing; do not infer installation from the source commit.
+- Eight direct test-method invocations passed. The Python runtime's unittest discovery CLI wrapper failed due environment-level argument/discovery handling, so no standard discovery pass is claimed.
+- Structural validator passed for manifest, GitHub app binding, all skills, contract and registry.
+- Plugin Creator verified the current release's six skills and absence of missing/size-limited files.
+- GitHub Actions reported no workflow runs and check-runs reported no checks.
+- Main remained unchanged; source work stays on feature/workflow-manager-v0.1.
