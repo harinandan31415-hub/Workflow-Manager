@@ -38,7 +38,7 @@ Maintain and release a reliable six-workflow private ChatGPT Workflow Manager. K
 - Existing plugin ID: `plugins_6b33a684ab38819197166667addf3e1a`.
 - Installed version: `0.4.0`; current release ID: `splugrel_6b369d786cdc8191a541b0d95a9be096`.
 - Scope/audience: USER / PRIVATE.
-- Plugin Creator read-back: 16 package files; six skill folders; zero missing paths; zero size-limited paths; no file path containing `pdf-reader`; manifests both version 0.4.0.
+- Plugin Creator read-back: 16 package files; six skill folders; zero missing paths; zero size-limited paths; no deprecated skill paths; manifests both version 0.4.0.
 - The existing GitHub dependency in `.app.json` and the established default prompts were preserved.
 - Transfer source: private `harinandan31415-hub/ChatGPT-File-Transfer`, branch `main`. The exact upload was present at `Incoming/ChatGPT Export/Build PDF Exporter Extension — PDF (Our Tool 2).pdf`, size 382,839 bytes, GitHub blob SHA `81a1bafac118765238ea1200c86d1b7cabe65413fdbc5dd1540336b7d65fb98c`. Only directory metadata was inspected; the binary was not fetched, parsed or modified.
 
