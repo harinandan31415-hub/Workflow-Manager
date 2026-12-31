@@ -35,3 +35,17 @@ Source:
 - Apply byte, decompression, page-count, nesting and time limits.
 - Preserve the original staged PDF. Reading must be non-destructive.
 - Report text, visual and OCR coverage separately.
+
+
+## Client compatibility observed — 2026-12-31
+
+- **ChatGPT web:** the user verified the installed Workflow Manager 0.3.0 can retrieve and analyse the seven-page staged fixture without a direct attachment. The result included page-by-page summaries and extraction diagnostics.
+- **ChatGPT desktop:** the user verified the installed plugin could locate and fetch the same private GitHub blob and confirm it was not an LFS pointer. The available execution environment then could not decode and parse the Base64 without moving the large payload into ordinary conversation context, so it stopped safely. Classify this as fetch-success / parse-blocked, not a full PDF read.
+- These observations are client-specific and dated; they do not establish permanent limitations for every future client/runtime version.
+
+## Runtime capability inventory observed — 2026-12-31
+
+- The connected tool catalog exposed GitHub retrieval, but no approved native PDF parsing, page-rendering or OCR capability outside the excluded FileSystem MCP document parser.
+- The available JavaScript execution isolate did not provide native Base64, text-decoding or DEFLATE APIs; a parser would need a separately implemented and tested binary-processing path before it could be relied on.
+- FileSystem MCP remains prohibited for this module. Do not substitute it for the missing approved parser.
+- Visual rendering is unavailable unless a future supported host exposes a native PDF page renderer. Scanned-PDF OCR remains unverified until an approved OCR capability is available and tested.
