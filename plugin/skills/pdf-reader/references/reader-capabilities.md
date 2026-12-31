@@ -19,7 +19,7 @@ Source:
 - The GitHub connector returned the PDF as Base64 in a `fetch_file` response, without requiring a direct chat attachment.
 - The bytes were decoded in memory and the original PDF signature, page tree and page count were checked.
 - Flate-compressed page streams and embedded ToUnicode font maps were decoded.
-- Text was extracted from each of the seven pages, with page boundaries retained. The extracted content covered the full exported conversation transcript.
+- Text was extracted from all seven pages, with page boundaries retained. The extracted content covered the full exported conversation transcript.
 - No PDF was written to the transfer repository, no converted output document was created, and no FileSystem MCP operation was used.
 - This was an in-memory extraction test in the current assistant runtime. It does not prove that the installed Workflow Manager release automatically invokes the same code path on every client.
 
