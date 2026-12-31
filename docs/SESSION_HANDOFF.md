@@ -6,7 +6,7 @@ Updated: 2026-12-31
 - Repository: https://github.com/harinandan31415-hub/Workflow-Manager
 - Default branch: main.
 - Working branch: `feature/workflow-manager-v0.1`.
-- Pre-update documentation base HEAD: `92c5a703c7aedc0e1ba4d08ea0877540af2f39fa490a59064d8b10d166be87f8`; this session's desktop test record is a documentation-only child commit.
+- Pre-documentation-release HEAD: `b808a0931ce803449260dd5228e8ecd116cc87fdb806811822c0ae8159719188` (0.3.1 source and manifest validation checkpoint).
 - Last fully tested source/test checkpoint: `bae2847a7d222cfa5ad91a1220455a939a9aeb12afd99110d7c835a03fd2d84a`.
 - `main` remains at `043961bfe8500adfb6a3b99f22f33750eca70ffd0f83e49a2a855bce5a446185`; it was not modified.
 - No pull requests are open for this repository.
@@ -17,21 +17,21 @@ GitHub metadata reports `harinandan31415-hub/Workflow-Manager` as **PUBLIC** (ve
 
 ## Installed private plugin
 - Name: Workflow Manager
-- Version: 0.3.0
+- Version: 0.3.1
 - Plugin ID: `plugins_6b33a684ab38819197166667addf3e1a`
-- Current Release ID: `splugrel_6b36848192908191878328232659268e`
+- Current Release ID: `splugrel_6b369176580c8191a2107a8f54e0efa2`
 - URL: https://chatgpt.com/plugins/plugins_6b33a684ab38819197166667addf3e1a
 - Scope: USER
 - Discoverability: PRIVATE
 
-The 0.3.0 update was applied to the existing plugin; the plugin ID, personal scope, private audience, existing GitHub app connection and existing prompts were preserved. Plugin Creator read-back confirmed:
-- root `plugin.json` and `.codex-plugin/plugin.json` both report 0.3.0;
+The 0.3.1 update was applied to the existing plugin; the plugin ID, personal scope, private audience, existing GitHub app connection and existing prompts were preserved. Plugin Creator read-back confirmed:
+- root `plugin.json` and `.codex-plugin/plugin.json` both report 0.3.1;
 - new `skills/pdf-reader/SKILL.md` and its capability reference are present;
 - Workflow Manager dispatcher and packaged registry include PDF Reader;
 - File Transfer routes staged PDF content requests to PDF Reader;
 - inventory has 18 files, seven skill directories, zero missing paths and zero size-limited paths.
 
-A source commit does not automatically update the installed plugin. The current 0.3.0 release is installed and verified at the Plugin Creator file-inventory level.
+A source commit does not automatically update the installed plugin. The current 0.3.1 release is installed and verified at the Plugin Creator file-inventory level. Its new PDF Reader preflight requires a same-operation route for GitHub fetch, in-memory Base64 decoding, stream decompression and PDF parsing; when unavailable or uncertain, it must stop before fetching.
 
 ## Modules
 1. workflow-manager — central dispatcher and shared rules.
@@ -72,14 +72,15 @@ The extracted transcript records the PDF Exporter requirements, v0.2.0 same-tab/
 - First run `53000386399` failed during checkout because the runner initialized a SHA-1 repository; test steps were skipped. The failure was diagnosed from job logs and fixed.
 - Source/test checkpoint run: `53000687770`, head `bae2847a7d222cfa5ad91a1220455a939a9aeb12afd99110d7c835a03fd2d84a`.
 - Previous branch-HEAD run: `53001587984`, head `8d317453b32491ae5cf1e2b76b987a91c945f30b0e5045fd42ee2efb4489e0d4`; all job steps succeeded.
-- Latest passing Actions run before this documentation update: `53005967264`, head `92c5a703c7aedc0e1ba4d08ea0877540af2f39fa490a59064d8b10d166be87f8`; all job steps succeeded, with `Ran 22 tests in 0.013s`, `OK` and the structural validator passed.
-- Latest job log: `Ran 22 tests in 0.016s`; `OK`; structural validator passed; no error/failure lines.
+- Preflight regression RED run: `53008123049`, test-only commit; it failed as expected because the new `Runtime capability preflight` section was absent.
+- Final 0.3.1 source validation run: `53008642073`, head `b808a0931ce803449260dd5228e8ecd116cc87fdb806811822c0ae8159719188`; all job steps succeeded.
+- Final job log: `Ran 23 tests in 0.008s`; `OK`; the preflight regression test passed and the structural validator passed; no error/failure lines.
 - Structural validator: `Workflow Manager validation PASSED: manifest, app binding, skills, module contract and registry are structurally valid.`
 - No failure/error lines were present in the passing job logs.
 - The later documentation-only checkpoint is recorded separately from this tested source checkpoint.
 
 ## Runtime/client acceptance still open
-- Fresh ChatGPT web conversation: the user invoked the installed Workflow Manager and received a seven-workflow registry list, including PDF Reader.
+- Fresh ChatGPT web conversation: the user invoked installed Workflow Manager 0.3.0 and received a seven-workflow registry list, including PDF Reader.
 - The current runtime skill catalog returns the exact URI `skills://plugins/workflow-manager/pdf-reader`, and its skill instructions were read successfully. This corroborates runtime discovery.
 - The user then ran the explicit read/summarize prompt in a fresh ChatGPT web conversation. The installed plugin returned a full seven-page summary, page-by-page findings, extraction diagnostics and explicit text/visual/OCR limitations without requiring an attachment. Record this as a successful user-observed web end-to-end action test.
 - The staged PDF was fetched again from the private transfer repository using the existing GitHub connection. The decoded payload is 382,839 bytes, begins `%PDF-1.4`, has seven page objects and page-tree count 7, and matches the recorded GitHub blob SHA `81a1bafac118765238ea1200c86d1b7cabe65413fdbc5dd1540336b7d65fb98c`. Base64 line wrapping was removed in memory; no Base64 was emitted.
@@ -88,7 +89,11 @@ The extracted transcript records the PDF Exporter requirements, v0.2.0 same-tab/
 - Desktop PDF smoke test (user-observed, 2026-12-31): the installed Workflow Manager located and fetched the exact staged PDF from private `ChatGPT-File-Transfer`, branch `main`, under `Incoming/ChatGPT Export/`. It verified the recorded GitHub blob SHA `81a1bafac118765238ea1200c86d1b7cabe65413fdbc5dd1540336b7d65fb98c`, `Git LFS pointer: No`, and reported the original unchanged.
 - The desktop execution environment then reported that it could not decode the Base64 and parse the PDF without moving the large payload into ordinary conversation context. It stopped rather than exposing the payload and explicitly did not claim a new extraction.
 - Classify this as **fetch-success / parse-blocked**, not a full desktop acceptance pass. The previously verified web extraction is not counted as a desktop result.
-- Next diagnostic: determine whether desktop has an approved same-call code-execution path that can invoke GitHub fetch and parse bytes entirely in memory. Do not bypass the limitation with Base64 in chat, FileSystem MCP, extra credentials, a local tunnel or a hosted backend. If no route exists, record desktop as fetch-only for staged PDFs on this release; web remains the verified full-reading client.
+- Runtime capability audit found no approved native PDF parser, page renderer or OCR engine in the connected tool catalog outside the excluded FileSystem MCP document parser. The available JavaScript isolate lacks native Base64, text-decoding and DEFLATE APIs.
+- The source preflight regression test was observed failing before the skill edit (RED run `53008123049`) and passing after the source change. The final 0.3.1 test suite and validator passed in run `53008642073`.
+- Version 0.3.1 is installed and Plugin Creator read-back confirms 18 files, seven workflow directories, both manifests at 0.3.1, and zero missing/size-limited paths. The existing plugin ID, private audience, GitHub binding and default prompts were preserved.
+- The current conversation's skill-resource cache did not refresh after the release: Plugin Creator confirms the package contents, but a same-chat `skills__read` of the PDF Reader URI returned Resource not found. A fresh conversation must confirm runtime skill activation and the updated preflight behavior.
+- Do not bypass the desktop limitation with Base64 in chat, FileSystem MCP, extra credentials, a local tunnel or an unapproved hosted backend.
 - Visual PDF page rendering and scanned-PDF OCR are not verified; do not present text extraction as visual analysis.
 - End-to-end action tests for all modules remain distinct from unit tests and source-package validation.
 
@@ -116,4 +121,4 @@ The plugin cannot itself press Ctrl+P, inspect the local PDFs folder or execute 
 - No repository visibility change was performed.
 
 ## Next action
-Investigate the desktop same-call code-execution limitation. Verify whether the desktop host exposes an approved capability that can invoke the connected GitHub fetch action and process the PDF entirely in memory. Preserve the no-Base64-in-chat and no-FileSystem-MCP constraints. If desktop cannot provide this route, document the compatibility boundary (web supports full reading; desktop currently fetch-only) rather than claiming full desktop support. Assess native visual rendering separately. Keep source work on `feature/workflow-manager-v0.1`; do not modify `main`.
+In a fresh ChatGPT conversation, verify the installed Workflow Manager 0.3.1 exposes the updated PDF Reader skill. Run the staged-PDF request in web and desktop. Web should retain full text analysis; desktop without an approved same-operation parser should stop before `fetch_file` and explain the limitation. Record both results in the activation matrix and project context. Then assess approved visual rendering/OCR separately. Keep source work on `feature/workflow-manager-v0.1`; do not modify `main`.
