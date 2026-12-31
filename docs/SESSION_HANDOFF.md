@@ -5,7 +5,8 @@ Updated: 2026-12-31
 ## Repository and branch
 - Repository: https://github.com/harinandan31415-hub/Workflow-Manager
 - Default branch: main.
-- Working branch: feature/workflow-manager-v0.1.
+- Working branch: `feature/workflow-manager-v0.1`.
+- Current branch HEAD: `557bdbbf613e696276900a411d448e198c7e49e06fe3681c558159f8d3c21005` (documentation-only record of successful web PDF Reader acceptance).
 - Last fully tested source/test checkpoint: `bae2847a7d222cfa5ad91a1220455a939a9aeb12afd99110d7c835a03fd2d84a`.
 - `main` remains at `043961bfe8500adfb6a3b99f22f33750eca70ffd0f83e49a2a855bce5a446185`; it was not modified.
 - No pull requests are open for this repository.
