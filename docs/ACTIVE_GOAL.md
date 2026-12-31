@@ -1,7 +1,7 @@
 # Active Goal — Workflow Manager v0.3
 
 ## Status
-ACTIVE — 0.3.0 released; runtime/client acceptance and visual PDF capability remain open
+ACTIVE — 0.3.0 released; fresh-chat PDF Reader discovery confirmed; operational web/desktop and visual acceptance remain open
 ## Objective
 Maintain and validate the private modular ChatGPT Workflow Manager plugin, including seven independent workflows and a PDF Reader that can retrieve and analyse PDFs directly from the private GitHub staging repository without manual chat attachment, user-side conversion or FileSystem MCP.
 
@@ -18,8 +18,9 @@ Maintain and validate the private modular ChatGPT Workflow Manager plugin, inclu
 - [x] The existing private personal plugin was updated to version 0.3.0 without changing its plugin ID, scope, audience or App binding.
 - [x] Plugin Creator read-back confirmed the 0.3.0 root and compatibility manifests, PDF Reader skill and reference, dispatcher route, packaged registry entry and File Transfer route.
 - [x] Plugin Creator inventory contains all seven skill directories and 18 total files, with zero missing paths and zero size-limited paths.
-- [ ] The current ChatGPT runtime skill catalog exposes pdf-reader in a fresh conversation; this conversation's catalog refresh still lists only the six previous Workflow Manager skills.
-- [ ] The user confirms seven-module discovery and a staged-PDF text read in regular ChatGPT web; desktop is tested separately.
+- [x] A fresh ChatGPT web conversation listed all seven registered workflows, including PDF Reader; the current runtime skill catalog exposes the exact `pdf-reader` skill URI.
+- [ ] The installed plugin independently routes and completes a full staged-PDF text-reading request in regular ChatGPT web.
+- [ ] The installed plugin independently routes and completes a full staged-PDF text-reading request in ChatGPT desktop.
 - [ ] A PDF page is visually rendered from the original staged PDF and inspected for visual fidelity, diagrams and screenshots.
 - [ ] Scanned-PDF OCR is tested with a real scanned PDF or explicitly accepted as unsupported for the release/runtime.
 - [ ] End-to-end activation and action tests for File Transfer, PDF Reader, Project Continuity, Goal Manager, Workflow Authoring and Conversation Archive are exercised individually.
@@ -38,13 +39,15 @@ Maintain and validate the private modular ChatGPT Workflow Manager plugin, inclu
 - No credentials in source; no unverified success claims.
 - GitHub currently reports the Workflow-Manager source repository as PUBLIC (observed 2026-12-31), although the installed plugin is PRIVATE. No visibility change was made. Review the repository setting before adding confidential material.
 ## Validation
-- GitHub Actions run: https://github.com/harinandan31415-hub/Workflow-Manager/actions/runs/53000687770.
-- Run head SHA: bae2847a7d222cfa5ad91a1220455a939a9aeb12afd99110d7c835a03fd2d84a.
+- Source/test checkpoint run: https://github.com/harinandan31415-hub/Workflow-Manager/actions/runs/53000687770 (HEAD `bae2847a7d222cfa5ad91a1220455a939a9aeb12afd99110d7c835a03fd2d84a`).
+- Latest branch-HEAD run: https://github.com/harinandan31415-hub/Workflow-Manager/actions/runs/53001587984 (HEAD `8d317453b32491ae5cf1e2b76b987a91c945f30b0e5045fd42ee2efb4489e0d4`; documentation-only commit).
 - Unit tests: Ran 22 tests; OK.
 - Structural validator: Workflow Manager validation PASSED: manifest, app binding, skills, module contract and registry are structurally valid.
 - The first CI attempt failed during checkout because the SHA-1-initialized runner could not fetch this repository's SHA-256-format object ID. CI was corrected to configure init.defaultObjectFormat sha256 before checkout; the subsequent run passed.
 - Plugin Creator 0.3.0 read-back: 18 files, seven skills, no missing paths, no size-limited paths.
-- Runtime skill catalog in this conversation: six Workflow Manager skill URIs are returned; pdf-reader is not currently listed. Fresh-chat and web/desktop acceptance remain open.
+- Fresh-chat discovery: the user reports that a new ChatGPT web conversation listed all seven workflows, including PDF Reader; the current runtime catalog returns the exact `skills://plugins/workflow-manager/pdf-reader` URI. This closes discovery only, not operational PDF routing.
+- Staged-PDF re-fetch: private staging repo, branch `main`, exact existing path and blob SHA `81a1bafac118765238ea1200c86d1b7cabe65413fdbc5dd1540336b7d65fb98c`; Base64 decoded in memory to 382,839 bytes after removing line wrapping; `%PDF-1.4`; seven page objects and page-tree count 7. No Base64 was emitted and no source file was changed.
+- Latest HEAD CI: run `53001587984` completed successfully; log confirms 22 tests (`Ran 22 tests in 0.008s`; `OK`) and the structural validator passed.
 - Real PDF test: fetch_file returned Base64 and GitHub blob SHA. Decoded original is 382,839 bytes, signature %PDF-1.4, seven pages. All seven pages had text extracted in memory.
 - Visual page rendering and OCR have not been verified.
 ## Progress
@@ -53,8 +56,8 @@ Maintain and validate the private modular ChatGPT Workflow Manager plugin, inclu
 - An Actions workflow was added for unit tests and structural validation. It configures Git SHA-256 before checkout, matching the repository's object format.
 - The final validated source/test checkpoint is bae2847a7d222cfa5ad91a1220455a939a9aeb12afd99110d7c835a03fd2d84a.
 - The installed private personal plugin was updated to 0.3.0. Plugin Creator confirms the PDF Reader skill and references were ingested alongside the six existing skills.
-- In this current conversation, the Plugin Creator source inventory shows seven installed skills but the runtime skill catalog has not yet surfaced the new PDF Reader URI. This needs a fresh-chat/client refresh, not a guessed skill URI.
-- The sample PDF's text content was fully extracted in memory; its visual layout and screenshots have not been rendered.
+- A fresh ChatGPT web conversation now lists all seven workflows; the exact PDF Reader URI is also available from the current runtime skill catalog. Automatic staged-PDF routing still needs an explicit action test.
+- The exact staged fixture was re-fetched and structurally revalidated in memory; the earlier test extracted text from all seven pages. Its visual layout and screenshots have not been rendered.
 - OCR is not treated as available or verified in this release/runtime.
 - The source repository's actual GitHub visibility is PUBLIC; no change was made. The installed plugin's discoverability remains PRIVATE.
 ## Current checkpoint
@@ -68,4 +71,4 @@ Maintain and validate the private modular ChatGPT Workflow Manager plugin, inclu
 - Current installed release ID: splugrel_6b36848192908191878328232659268e
 - Scope/audience: USER / PRIVATE
 ## Next Action
-In a fresh ChatGPT conversation, rediscover Workflow Manager skills and verify PDF Reader discovery and staged-PDF reading in web; test desktop separately. Then investigate verified PDF visual rendering and decide whether OCR remains unsupported. Keep the source branch unchanged unless a verified defect or new requirement warrants another commit.
+In the fresh ChatGPT web conversation, ask PDF Reader to read and summarize the exact staged PDF path without attaching it; record whether the installed plugin routes to the skill and returns page-located content. Repeat the operational smoke test in desktop separately. Then investigate verified native PDF visual rendering and decide whether OCR remains unsupported. Keep source work on this feature branch; do not modify `main`.

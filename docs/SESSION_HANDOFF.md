@@ -69,16 +69,19 @@ The extracted transcript records the PDF Exporter requirements, v0.2.0 same-tab/
 - Workflow: `.github/workflows/validate.yml`.
 - It configures `git config --global init.defaultObjectFormat sha256` before checkout because this repository uses SHA-256 Git object IDs.
 - First run `53000386399` failed during checkout because the runner initialized a SHA-1 repository; test steps were skipped. The failure was diagnosed from job logs and fixed.
-- Passing run: `53000687770`, head `bae2847a7d222cfa5ad91a1220455a939a9aeb12afd99110d7c835a03fd2d84a`.
-- Unit tests: `Ran 22 tests in 0.010s`; `OK`.
+- Source/test checkpoint run: `53000687770`, head `bae2847a7d222cfa5ad91a1220455a939a9aeb12afd99110d7c835a03fd2d84a`.
+- Latest branch-HEAD run: `53001587984`, head `8d317453b32491ae5cf1e2b76b987a91c945f30b0e5045fd42ee2efb4489e0d4`; all job steps succeeded.
+- Latest job log: `Ran 22 tests in 0.008s`; `OK`; structural validator passed; no error/failure lines.
 - Structural validator: `Workflow Manager validation PASSED: manifest, app binding, skills, module contract and registry are structurally valid.`
 - No failure/error lines were present in the passing job logs.
 - The later documentation-only checkpoint is recorded separately from this tested source checkpoint.
 
 ## Runtime/client acceptance still open
-- Plugin Creator inventory confirms the seventh skill was ingested. However, the live `skills__list` catalog in this conversation still returned only six Workflow Manager skill URIs; `pdf-reader` was not listed and its guessed URI could not be read. Do not guess its URI.
-- Verify the refreshed catalog in a new ChatGPT conversation, then test plugin invocation and staged-PDF reading in regular ChatGPT web.
-- Test desktop separately.
+- Fresh ChatGPT web conversation: the user invoked the installed Workflow Manager and received a seven-workflow registry list, including PDF Reader.
+- The current runtime skill catalog returns the exact URI `skills://plugins/workflow-manager/pdf-reader`, and its skill instructions were read successfully. This corroborates runtime discovery.
+- The staged PDF was fetched again from the private transfer repository using the existing GitHub connection. The decoded payload is 382,839 bytes, begins `%PDF-1.4`, has seven page objects and page-tree count 7, and matches the recorded GitHub blob SHA `81a1bafac118765238ea1200c86d1b7cabe65413fdbc5dd1540336b7d65fb98c`. Base64 line wrapping was removed in memory; no Base64 was emitted.
+- The matching fixture's complete seven-page text extraction was verified in the earlier in-memory parser test. The current fresh-chat registry response does not by itself prove automatic PDF Reader action routing; run an explicit read/summarize request in the fresh web chat and inspect the page-located result.
+- Test desktop independently; the current user observation establishes web registry discovery only.
 - Visual PDF page rendering and scanned-PDF OCR are not verified; do not present text extraction as visual analysis.
 - End-to-end action tests for all modules remain distinct from unit tests and source-package validation.
 
@@ -106,4 +109,4 @@ The plugin cannot itself press Ctrl+P, inspect the local PDFs folder or execute 
 - No repository visibility change was performed.
 
 ## Next action
-In a fresh ChatGPT conversation, rediscover Workflow Manager skills and verify PDF Reader is listed. Then run the staged-PDF activation test in web and desktop separately. After that, investigate verified PDF visual rendering and decide whether OCR remains unsupported. Keep source work on feature/workflow-manager-v0.1 and do not modify main.
+In the fresh ChatGPT web conversation, request a full read and summary of `Incoming/ChatGPT Export/Build PDF Exporter Extension — PDF (Our Tool 2).pdf` without attaching it; verify that the installed plugin routes to PDF Reader and returns page-located content. Test the same operational path in desktop separately. Then investigate native PDF visual rendering and decide whether OCR remains unsupported. Keep source work on `feature/workflow-manager-v0.1`; do not modify `main`.

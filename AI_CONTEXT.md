@@ -67,6 +67,7 @@ Run `python -m unittest discover -s tests -v` and `python tests/validate_plugin.
 
 ## Current PDF Reader acceptance
 - The existing private personal plugin was updated to 0.3.0; Plugin Creator read-back confirms seven skills, 18 files, and zero missing or size-limited paths.
-- In the conversation that performed the update, the runtime skill catalog still returned only six Workflow Manager URIs; confirm the refreshed catalog in a fresh conversation before claiming runtime discovery.
-- GitHub Actions run 53000687770 passed on source/test checkpoint bae2847a7d222cfa5ad91a1220455a939a9aeb12afd99110d7c835a03fd2d84a: 22 tests and the structural validator passed.
+- A fresh ChatGPT web conversation has now listed all seven registered workflows, including PDF Reader; the current runtime skill catalog also exposes the exact `skills://plugins/workflow-manager/pdf-reader` URI. This confirms discovery, not full end-to-end PDF action routing.
+- GitHub Actions run 53000687770 passed on source/test checkpoint `bae2847a7d222cfa5ad91a1220455a939a9aeb12afd99110d7c835a03fd2d84a`: 22 tests and the structural validator passed.
+- Latest Actions run `53001587984` passed on documentation-only HEAD `8d317453b32491ae5cf1e2b76b987a91c945f30b0e5045fd42ee2efb4489e0d4`: 22 unit tests and the structural validator passed.
 - Visual PDF page rendering and scanned-PDF OCR remain unverified.

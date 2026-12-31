@@ -59,4 +59,21 @@ Plugin Creator read-back confirms:
 - zero missing paths and zero size-limited paths;
 - same plugin ID, USER scope, PRIVATE audience and GitHub app binding.
 
-The live Workflow Manager skill catalog in the conversation that performed this update still returned only six URIs. This is a catalog refresh/activation acceptance test, not evidence that Plugin Creator failed to ingest the files. Confirm in a fresh conversation and test web/desktop separately.
+The original release-update conversation returned only six URIs, but a follow-up fresh ChatGPT web conversation listed all seven workflows, including PDF Reader. The current skill catalog exposes `skills://plugins/workflow-manager/pdf-reader`, and the skill can be read by its exact URI. The initial issue was a conversation/catalog refresh delay, not failed package ingestion.
+
+This confirms registry/skill discovery only. It does not prove automatic PDF Reader routing, a full staged-PDF answer through the installed plugin, desktop availability, visual rendering or OCR.
+
+
+## Fresh ChatGPT web registry smoke test — 2026-12-31
+
+User prompt: invoke the installed Workflow Manager and request all workflows.
+
+Observed in the fresh conversation:
+- Seven registered workflows were listed: Core, File Transfer Manager, PDF Reader, Project Continuity, Goal Manager, Conversation Archive and Workflow Authoring.
+- The response explained the staged-PDF sequence from Core to File Transfer path resolution to PDF Reader analysis.
+- The current runtime catalog independently exposes the exact `pdf-reader` skill URI, and its instructions were readable.
+
+Evidence scope:
+- Confirms fresh-conversation web discovery of the seven-workflow registry and the runtime PDF Reader skill.
+- Does not yet verify that an explicit staged-PDF read request is automatically routed and completed by the installed plugin.
+- Does not verify desktop, visual rendering, or OCR; those remain separate acceptance tests.
