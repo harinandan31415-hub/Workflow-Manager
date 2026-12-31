@@ -21,7 +21,8 @@ Maintain and validate the private modular ChatGPT Workflow Manager plugin, inclu
 - [x] Installed private plugin updated to version 0.2.0; Plugin Creator confirms six skills, no missing paths and no size-limited paths.
 - [ ] User completes one end-to-end archive smoke test: Ctrl+P PDF export, local Python conversion, Markdown review, and verified repository filing on a permitted branch.
 - [ ] User confirms the updated plugin discovers six modules in ChatGPT web and desktop.
-- [ ] End-to-end action tests for File Transfer, Project Continuity, Goal Manager and Workflow Authoring are exercised individually.
+- [ ] End-to-end action tests for File Transfer (including native PDF reading), Project Continuity, Goal Manager and Workflow Authoring are exercised individually.
+- [ ] The native PDF handoff is tested with a real PDF from the user's private staging repository in the active ChatGPT account, then the updated private plugin package is installed and its behavior verified; synthetic-only tests do not satisfy this criterion.
 
 ## Constraints
 - Keep the plugin private; no public directory submission.
@@ -48,6 +49,7 @@ Maintain and validate the private modular ChatGPT Workflow Manager plugin, inclu
 - Conversation Archive skill added; Project Continuity now reads live context first and selectively consults relevant archives.
 - Dispatcher, references, architecture, shared rules, registry, regression matrix, README and project handoff updated.
 - Source implementation is on feature/workflow-manager-v0.1; main remains unchanged.
+- 2026-12-31: Added a guarded native-PDF handoff procedure to File Transfer Manager, a detailed reference, an activation scenario and regression tests. The workflow requires known exact paths when no directory-list action exists and stops if ChatGPT Files import/page-reading capabilities are absent. This source-only change has not been released to the installed plugin.
 - Private plugin updated from 0.1.0 to 0.2.0 and its stored six-skill package verified.
 
 ## Current checkpoint
@@ -60,4 +62,4 @@ Maintain and validate the private modular ChatGPT Workflow Manager plugin, inclu
 - Current release ID: splugrel_6b34d09ec2a08191ae5d7b05ba5d2066
 
 ## Next Action
-Run the user-side end-to-end archive workflow once, then test six-module discovery separately in ChatGPT web and desktop. Keep the source feature branch unmerged until the user explicitly chooses integration.
+Run the native PDF handoff against one real staged PDF, then verify Files cleanup and text/visual fidelity. Only after that, validate and release the updated private plugin; keep source work on feature/workflow-manager-v0.1 and do not modify main.
