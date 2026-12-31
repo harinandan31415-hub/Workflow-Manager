@@ -5,12 +5,14 @@ A private, modular ChatGPT plugin for discovering and running reusable workflows
 ## Installed private plugin
 
 - Plugin: Workflow Manager
-- Installed version: 0.2.0 (source package is being prepared for 0.3.0)
+- Installed version: 0.3.0
 - Scope: personal (USER)
 - Discoverability: PRIVATE
+- Current release ID: splugrel_6b36848192908191878328232659268e
+- Plugin ID: plugins_6b33a684ab38819197166667addf3e1a
 - Plugin URL: https://chatgpt.com/plugins/plugins_6b33a684ab38819197166667addf3e1a
 
-The installed release is tracked separately from this GitHub source. Changes committed here require a new plugin release to reach the installed copy.
+The 0.3.0 source package was installed into the existing private personal plugin and read back through Plugin Creator. Later source commits still require a separate plugin update.
 
 ## Modules
 
@@ -27,6 +29,7 @@ The installed release is tracked separately from this GitHub source. Changes com
 - plugin/ — installable plugin manifest, existing GitHub app binding and workflow skills.
 - core/ — shared module contract, rules and registry.
 - tests/ — structural validator, unit tests and manual activation matrix.
+- .github/workflows/ — GitHub Actions validation workflow.
 - docs/ — architecture, active goal, session handoff and implementation plans.
 
 ## Source-of-truth boundaries
@@ -42,8 +45,12 @@ Run:
     python -m unittest discover -s tests -v
     python tests/validate_plugin.py
 
-The validator uses only the Python standard library. The plugin is private and is not a public directory submission.
+The validator uses only the Python standard library. GitHub Actions runs both commands. CI configures Git SHA-256 object format before checkout because this repository uses SHA-256 Git object IDs. The installed plugin is private and is not a public directory submission.
 
 ## Client compatibility
 
 Successful plugin packaging does not prove that the plugin can be invoked in every ChatGPT plan or client. Verify regular ChatGPT web and desktop separately; record observed outcomes in docs/ACTIVE_GOAL.md and docs/SESSION_HANDOFF.md.
+
+## Source repository visibility
+
+GitHub metadata currently reports this source repository as PUBLIC (verified 2026-12-31), although earlier project notes described it as private. No visibility change was made. The installed Workflow Manager plugin itself remains PRIVATE. Review the repository setting before adding confidential material.

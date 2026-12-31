@@ -5,6 +5,7 @@ Maintain the modular private Workflow Manager plugin and make its reusable workf
 
 ## Repository rules
 - Source repository: harinandan31415-hub/Workflow-Manager.
+- GitHub currently reports this source repository as PUBLIC (verified 2026-12-31); earlier notes describing it as private are stale. Do not change visibility without explicit authorization. The installed plugin remains PRIVATE.
 - Keep implementation work on feature/workflow-manager-v0.1 until the user explicitly chooses integration.
 - Do not commit implementation work to main.
 - Read docs/ACTIVE_GOAL.md and docs/SESSION_HANDOFF.md when resuming.
@@ -15,7 +16,9 @@ Maintain the modular private Workflow Manager plugin and make its reusable workf
 - One dispatcher skill plus independent workflow skills.
 - Exact existing GitHub connector binding lives in plugin/.app.json; never store credentials.
 - Existing plugin URL and release IDs are recorded in docs/SESSION_HANDOFF.md.
+- Installed plugin version is 0.3.0; current release ID is splugrel_6b36848192908191878328232659268e.
 - A GitHub source commit does not update the installed plugin; update the release explicitly and verify file ingestion.
+- CI lives in .github/workflows/validate.yml and must configure Git SHA-256 object format before checkout.
 
 ## Modules
 - workflow-manager: routing and shared behavior.
@@ -61,3 +64,9 @@ The local PDF export and Python conversion are user-operated. The plugin cannot 
 
 ## Validation
 Run `python -m unittest discover -s tests -v` and `python tests/validate_plugin.py`.
+
+## Current PDF Reader acceptance
+- The existing private personal plugin was updated to 0.3.0; Plugin Creator read-back confirms seven skills, 18 files, and zero missing or size-limited paths.
+- In the conversation that performed the update, the runtime skill catalog still returned only six Workflow Manager URIs; confirm the refreshed catalog in a fresh conversation before claiming runtime discovery.
+- GitHub Actions run 53000687770 passed on source/test checkpoint bae2847a7d222cfa5ad91a1220455a939a9aeb12afd99110d7c835a03fd2d84a: 22 tests and the structural validator passed.
+- Visual PDF page rendering and scanned-PDF OCR remain unverified.

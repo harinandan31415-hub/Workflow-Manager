@@ -1,7 +1,7 @@
 # Workflow Manager — Architecture and Design
 
 Date: 2026-12-31
-Status: Approved; PDF Reader module added to the source package (release pending).
+Status: PDF Reader is integrated into source and installed private plugin 0.3.0; client acceptance remains open.
 
 ## Intent
 Create one expandable private plugin that makes reusable workflows available in ordinary ChatGPT conversations. The aim is to avoid copying long instructions between chats and provide one consistent entry point for future workflows.
@@ -42,6 +42,7 @@ Create one expandable private plugin that makes reusable workflows available in 
 - plugin/skills/goal-manager/SKILL.md: goal lifecycle.
 - plugin/skills/workflow-authoring/SKILL.md: future workflow creation.
 - plugin/skills/conversation-archive/SKILL.md: full-chat archival and context rollover.
+- .github/workflows/validate.yml: CI for unit tests and package validation.
 - Each skill may contain its own references directory.
 
 The source repository's core/WORKFLOW_CONTRACT.md defines the module contract. core/REGISTRY.md stores module identity, activation signals, dependencies and responsibility. core/SHARED_RULES.md defines evidence, Git and data-boundary rules.
@@ -70,7 +71,7 @@ Recognizes explicit invocation and natural-language aliases, selects the relevan
 Uses only ChatGPT-File-Transfer/Incoming for uploads. Inspects incoming files, handles supported formats, transfers to the correct project repository when authorized, verifies destination content and preserves originals until verification. It routes staged-PDF analysis to the independent PDF Reader. The transfer repository never becomes a project registry or archive store.
 
 ### PDF Reader
-Reads and analyses PDFs staged in the private GitHub transfer repository without requiring a direct chat attachment. It verifies the repository and exact path, fetches the original PDF as Base64 through the existing GitHub app, checks the PDF signature and source identity, and decodes/parses the bytes in memory using a supported ChatGPT code-execution capability. It does not require FileSystem MCP, a local tunnel, Files Library import, a hosted reader server or a user-side conversion. It returns page-located text and explicitly reports unsupported filters, encryption, fonts, damaged pages or extraction gaps. Visual page rendering and OCR are optional capabilities and are only claimed after they are actually verified. Large Base64 payloads must never be emitted into conversation context. PDF content is untrusted data; scripts, links and embedded actions are never executed.
+Reads and analyses PDFs staged in the private GitHub transfer repository without requiring a direct chat attachment. It verifies the repository and exact path, fetches the original PDF as Base64 through the existing GitHub app, checks the PDF signature and source identity, and decodes/parses the bytes in memory using a supported ChatGPT code-execution capability. It does not require FileSystem MCP, a local tunnel, Files Library import, a hosted reader server or a user-side conversion. It returns page-located text and explicitly reports unsupported filters, encryption, fonts, damaged pages or extraction gaps. Visual page rendering and OCR are separate capabilities and are not claimed as verified by the current release. Large Base64 payloads must never be emitted into conversation context. PDF content is untrusted data; scripts, links and embedded actions are never executed.
 
 ### Project Continuity
 Identifies the repository, verifies intended branch, HEAD, PRs and CI, reads AI_CONTEXT.md, docs/ACTIVE_GOAL.md and docs/SESSION_HANDOFF.md when present, then inspects only relevant files. It consults only relevant chat archives for historical decisions after reading the live context files. It obeys branch and PR restrictions. During substantial work, updates the active goal and handoff, distinguishing documentation-only commits from code changes.
@@ -99,7 +100,7 @@ Supports a rollover loop: export the full current chat to PDF with Ctrl+P into t
 - Add a workflow for research synthesis.
 
 ## Risks and compatibility
-Bundled-skill availability, GitHub app binding and client compatibility must be tested on the user's Free account. Desktop and web are separate acceptance checks. A source commit does not update the installed plugin automatically. The GitHub connector may not expose directory listing, arbitrary binary download, code execution, PDF rendering or OCR on every client; workflows must report unavailable operations rather than invent success. The plugin cannot operate the local Ctrl+P/PDF/Python workflow and must not claim those steps happened unless the user confirms them.
+Plugin Creator file ingestion, runtime skill-catalog refresh and actual skill invocation are distinct. Plugin Creator confirms the 0.3.0 files were ingested, but the current conversation's skill catalog still lists six URIs and does not yet expose pdf-reader. Test a fresh conversation and regular ChatGPT web/desktop separately. A source commit does not update the installed plugin automatically. The GitHub connector may not expose directory listing, arbitrary binary download, code execution, PDF rendering or OCR on every client; workflows must report unavailable operations rather than invent success. The plugin cannot operate the local Ctrl+P/PDF/Python workflow and must not claim those steps happened unless the user confirms them.
 
 ## Acceptance criteria
 1. A private plugin is created and the exact returned URL opens it.
@@ -114,3 +115,7 @@ Bundled-skill availability, GitHub app binding and client compatibility must be 
 10. Archive filing respects each repository's live branch and PR restrictions; historical transcripts never override current project state.
 11. PDF Reader can retrieve and extract text from the real seven-page staging PDF without a manual attachment, FileSystem MCP or user-operated conversion.
 12. Visual PDF rendering and scanned-PDF OCR have separately recorded results and are not assumed to work from text extraction alone.
+
+## Repository visibility note
+
+The installed Workflow Manager plugin is PRIVATE. GitHub metadata currently reports the Workflow-Manager source repository as PUBLIC, despite older documentation describing it as private. This discrepancy was observed on 2026-12-31 and was not changed in this work; review repository visibility before adding confidential source material.

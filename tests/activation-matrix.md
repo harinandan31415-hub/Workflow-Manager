@@ -48,3 +48,15 @@ Observed in both clients:
 Evidence scope:
 - Confirms plugin invocation and five-module registry discovery in both clients for the 0.1.0 release.
 - Does not yet verify each module's operational actions, GitHub write behavior, file transfer, goal lifecycle, archive export/conversion or enforcement of protected-branch rules.
+
+
+## Installed 0.3.0 packaging evidence — 2026-12-31
+
+Plugin Creator read-back confirms:
+- seven skill directories, including `skills/pdf-reader/SKILL.md`;
+- 18 total plugin files;
+- PDF Reader capability reference, dispatcher route, packaged registry row and File Transfer routing;
+- zero missing paths and zero size-limited paths;
+- same plugin ID, USER scope, PRIVATE audience and GitHub app binding.
+
+The live Workflow Manager skill catalog in the conversation that performed this update still returned only six URIs. This is a catalog refresh/activation acceptance test, not evidence that Plugin Creator failed to ingest the files. Confirm in a fresh conversation and test web/desktop separately.

@@ -1,78 +1,71 @@
 # Active Goal — Workflow Manager v0.3
 
 ## Status
-ACTIVE — PDF Reader module source integration and runtime acceptance
-
+ACTIVE — 0.3.0 released; runtime/client acceptance and visual PDF capability remain open
 ## Objective
 Maintain and validate the private modular ChatGPT Workflow Manager plugin, including seven independent workflows and a PDF Reader that can retrieve and analyse PDFs directly from the private GitHub staging repository without manual chat attachment, user-side conversion or FileSystem MCP.
 
 ## Definition of Done
-- [x] Private GitHub source repository contains the approved architecture and implementation plan.
-- [x] Dispatcher and original four workflow modules are packaged.
-- [x] Plugin manifest, GitHub app binding and bundled skills are structurally validated locally.
-- [x] Original five validator tests passed on the initial package.
-- [x] Private personal plugin is created; plugin ID and release URL are recorded.
-- [x] Plugin Creator confirms all original skills and references are ingested.
-- [x] User verifies original five-module registry discovery in ChatGPT web and desktop (2026-12-29).
-- [x] Regression matrix documents file-transfer boundaries and protected project branch rules.
-- [x] Conversation Archive module is added to the source dispatcher, registry, continuity workflow and package.
-- [x] Eight baseline unit-test methods were executed directly on the prior source checkpoint.
-- [x] Structural validator passed on the prior source checkpoint.
-- [x] Installed private plugin updated to version 0.2.0; Plugin Creator confirmed six skills, no missing paths and no size-limited paths.
-- [x] PDF Reader module specification, dedicated skill, references, dispatcher route, registry entry and activation scenarios are added to the source package.
-- [x] Real staged PDF retrieved from the private GitHub repository as Base64; original PDF signature, 382,839-byte decoded size, seven-page structure and GitHub blob SHA verified.
-- [x] Text extracted from all seven pages of the real PDF in memory without direct attachment, a derived document, or FileSystem MCP.
-- [ ] New PDF Reader tests and the complete Workflow Manager validator pass on the exact committed source checkpoint.
-- [ ] Visual rendering of a PDF page is verified from the original staged PDF; text extraction alone does not satisfy this criterion.
-- [ ] Scanned-PDF OCR capability is either tested or explicitly documented as unsupported in the active runtime.
-- [ ] Installed private plugin is updated to source version 0.3.0 and Plugin Creator confirms all seven skills and references are ingested.
-- [ ] User confirms seven-module discovery and a staged-PDF read in ChatGPT web; desktop is tested separately.
-- [ ] User completes one end-to-end Conversation Archive smoke test: Ctrl+P PDF export, local Python conversion, Markdown review, and verified repository filing.
-- [ ] End-to-end action tests for File Transfer, PDF Reader, Project Continuity, Goal Manager, Workflow Authoring and Conversation Archive are exercised individually.
-
+- [x] Workflow Manager's modular source architecture, dispatcher, module registry and supporting contract are maintained in its source repository.
+- [x] Seven independent workflow skills are packaged: Workflow Manager Core, File Transfer, PDF Reader, Project Continuity, Goal Manager, Workflow Authoring and Conversation Archive.
+- [x] PDF Reader is integrated into the dispatcher and packaged registry; File Transfer routes staged PDF content requests to it.
+- [x] The exact connected GitHub app binding is preserved without embedding credentials.
+- [x] A real PDF from ChatGPT-File-Transfer was retrieved as Base64, decoded in memory and verified as a 382,839-byte PDF 1.4 file with seven pages.
+- [x] Text was extracted from all seven pages of the real PDF without a direct chat attachment, Files Library import, FileSystem MCP or user-side format conversion.
+- [x] The SHA-256 Git object-format requirement is handled in CI before checkout.
+- [x] GitHub Actions run 53000687770 passed on source/test checkpoint bae2847a7d222cfa5ad91a1220455a939a9aeb12afd99110d7c835a03fd2d84a: all 22 unit tests passed and python tests/validate_plugin.py passed.
+- [x] The source manifest is version 0.3.0 and preserves the existing plugin identity, GitHub app binding, title, descriptions and default prompts.
+- [x] The existing private personal plugin was updated to version 0.3.0 without changing its plugin ID, scope, audience or App binding.
+- [x] Plugin Creator read-back confirmed the 0.3.0 root and compatibility manifests, PDF Reader skill and reference, dispatcher route, packaged registry entry and File Transfer route.
+- [x] Plugin Creator inventory contains all seven skill directories and 18 total files, with zero missing paths and zero size-limited paths.
+- [ ] The current ChatGPT runtime skill catalog exposes pdf-reader in a fresh conversation; this conversation's catalog refresh still lists only the six previous Workflow Manager skills.
+- [ ] The user confirms seven-module discovery and a staged-PDF text read in regular ChatGPT web; desktop is tested separately.
+- [ ] A PDF page is visually rendered from the original staged PDF and inspected for visual fidelity, diagrams and screenshots.
+- [ ] Scanned-PDF OCR is tested with a real scanned PDF or explicitly accepted as unsupported for the release/runtime.
+- [ ] End-to-end activation and action tests for File Transfer, PDF Reader, Project Continuity, Goal Manager, Workflow Authoring and Conversation Archive are exercised individually.
+- [ ] The user completes one end-to-end Conversation Archive smoke test: Ctrl+P PDF export, local Python conversion, Markdown review, and verified repository filing.
 ## Constraints
-- Keep the plugin private; no public directory submission.
+- Keep the installed plugin private; no public directory submission.
 - Source implementation remains on feature/workflow-manager-v0.1 until the user explicitly chooses integration; do not modify main.
-- The installed plugin remains at 0.2.0 until a separate, verified 0.3.0 release is completed.
+- The installed plugin is version 0.3.0, release splugrel_6b36848192908191878328232659268e.
 - PDF Reader uses the existing GitHub app and supported in-memory ChatGPT code execution only. Do not use FileSystem MCP, a local tunnel, new credentials or a hosted PDF MCP service.
 - Do not emit large Base64 payloads into conversation text. If the active runtime cannot orchestrate GitHub fetch and in-memory parsing safely, stop and report the blocker.
 - Visual rendering and OCR are distinct capabilities; never claim either based only on text extraction.
 - Local PDF export and PDF-to-Markdown conversion for Conversation Archive remain user-operated.
 - Project archives belong under docs/chat-archives/ in the relevant project repository, not in ChatGPT-File-Transfer.
-- Use main for an archive only when the project's own rules permit it. Merge Gems remains v1-next only, never main. Scratch MCP remains v5-next only, never main; PR #2 remains OPEN + DRAFT with base v5-foundation.
-- Project context belongs in each project's own repository.
+- Merge Gems remains v1-next only, never main. Scratch MCP remains v5-next only, never main; PR #2 remains OPEN + DRAFT with base v5-foundation.
 - Glasshouse: verify intended branch before edits.
 - No credentials in source; no unverified success claims.
-
+- GitHub currently reports the Workflow-Manager source repository as PUBLIC (observed 2026-12-31), although the installed plugin is PRIVATE. No visibility change was made. Review the repository setting before adding confidential material.
 ## Validation
-- Prior source checkpoint: eight unit-test methods invoked directly — all passed (five validator tests plus three archive contract tests).
-- Prior source checkpoint: `python tests/validate_plugin.py` passed.
-- The Python tool's unittest discovery CLI wrapper failed during its own argument/discovery handling in the earlier environment; standard discovery was not claimed as passing.
-- Installed plugin 0.2.0: Plugin Creator confirmed six skill files, zero missing paths and zero size-limited paths.
-- GitHub Actions returned zero workflow runs and zero check runs on the prior checkpoint; no CI pass is claimed.
-- Current real-PDF test: `fetch_file` returned Base64 and GitHub blob SHA. Decoded original is 382,839 bytes, signature `%PDF-1.4`, seven pages. All seven pages had text extracted in memory.
-- Visual page rendering, OCR, new source tests, plugin release and user-side client acceptance remain separate open checks.
-
+- GitHub Actions run: https://github.com/harinandan31415-hub/Workflow-Manager/actions/runs/53000687770.
+- Run head SHA: bae2847a7d222cfa5ad91a1220455a939a9aeb12afd99110d7c835a03fd2d84a.
+- Unit tests: Ran 22 tests; OK.
+- Structural validator: Workflow Manager validation PASSED: manifest, app binding, skills, module contract and registry are structurally valid.
+- The first CI attempt failed during checkout because the SHA-1-initialized runner could not fetch this repository's SHA-256-format object ID. CI was corrected to configure init.defaultObjectFormat sha256 before checkout; the subsequent run passed.
+- Plugin Creator 0.3.0 read-back: 18 files, seven skills, no missing paths, no size-limited paths.
+- Runtime skill catalog in this conversation: six Workflow Manager skill URIs are returned; pdf-reader is not currently listed. Fresh-chat and web/desktop acceptance remain open.
+- Real PDF test: fetch_file returned Base64 and GitHub blob SHA. Decoded original is 382,839 bytes, signature %PDF-1.4, seven pages. All seven pages had text extracted in memory.
+- Visual page rendering and OCR have not been verified.
 ## Progress
-- Original five-module package created and installed.
-- User verified five-module registry discovery in regular ChatGPT web and desktop on 2026-12-29.
-- User-established rollover flow is documented: Ctrl+P to local PDF, local Python conversion to Markdown, review and secret removal, archive in project repo, move chat into matching ChatGPT Project, then resume in a new chat.
-- Conversation Archive skill added; Project Continuity now reads live context first and selectively consults relevant archives.
-- Native PDF handoff had previously been documented as a Files Library import route; real connector testing showed that the GitHub fetch result alone does not provide a Files Library item, so that dependency was removed rather than assumed.
-- On 2026-12-31, the exact test PDF was retrieved from `harinandan31415-hub/ChatGPT-File-Transfer` `main`, path `Incoming/ChatGPT Export/Build PDF Exporter Extension — PDF (Our Tool 2).pdf`.
-- In-memory decoding verified the original PDF header, seven-page structure and blob identity. Text was extracted from all seven pages, including the exporter's requirements, v0.2.0 changes, test counts and open live-browser verification.
-- A dedicated PDF Reader module is being added to Workflow Manager. It explicitly avoids FileSystem MCP, does not create a converted deliverable and keeps visual rendering/OCR claims separate from text extraction.
-- Existing six modules remain separate; File Transfer Manager routes PDF content analysis to PDF Reader.
-
+- The PDF Reader source module was implemented with a dedicated skill, capability reference, dispatcher entry, registry entry, activation scenarios and unit tests.
+- File Transfer now handles intake/transfers and delegates staged-PDF content analysis to PDF Reader.
+- An Actions workflow was added for unit tests and structural validation. It configures Git SHA-256 before checkout, matching the repository's object format.
+- The final validated source/test checkpoint is bae2847a7d222cfa5ad91a1220455a939a9aeb12afd99110d7c835a03fd2d84a.
+- The installed private personal plugin was updated to 0.3.0. Plugin Creator confirms the PDF Reader skill and references were ingested alongside the six existing skills.
+- In this current conversation, the Plugin Creator source inventory shows seven installed skills but the runtime skill catalog has not yet surfaced the new PDF Reader URI. This needs a fresh-chat/client refresh, not a guessed skill URI.
+- The sample PDF's text content was fully extracted in memory; its visual layout and screenshots have not been rendered.
+- OCR is not treated as available or verified in this release/runtime.
+- The source repository's actual GitHub visibility is PUBLIC; no change was made. The installed plugin's discoverability remains PRIVATE.
 ## Current checkpoint
 - Repository: harinandan31415-hub/Workflow-Manager
 - Working branch: feature/workflow-manager-v0.1
-- Pre-change feature HEAD: 1ae2d12e721fa53a2f208a7036ca57c55666ea9bdb2b424dd972d427c51f2b22
-- main remains at: 043961bfe8500adfb6a3b99f22f33750eca70ffd0f83e49a2a855bce5a446185
+- Last fully tested source/test checkpoint: bae2847a7d222cfa5ad91a1220455a939a9aeb12afd99110d7c835a03fd2d84a
+- main: 043961bfe8500adfb6a3b99f22f33750eca70ffd0f83e49a2a855bce5a446185 (unchanged)
+- Latest passing Actions run: 53000687770
 - Installed plugin ID: plugins_6b33a684ab38819197166667addf3e1a
-- Installed version: 0.2.0
-- Current installed release ID: splugrel_6b34d09ec2a08191ae5d7b05ba5d2066
-- Intended source package version: 0.3.0
-
+- Installed version: 0.3.0
+- Current installed release ID: splugrel_6b36848192908191878328232659268e
+- Scope/audience: USER / PRIVATE
 ## Next Action
-Complete source validation and verify the branch commit. Then update the private installed plugin to 0.3.0 only after package ingestion is checked; separately test visual rendering and seven-module activation in web and desktop.
+In a fresh ChatGPT conversation, rediscover Workflow Manager skills and verify PDF Reader discovery and staged-PDF reading in web; test desktop separately. Then investigate verified PDF visual rendering and decide whether OCR remains unsupported. Keep the source branch unchanged unless a verified defect or new requirement warrants another commit.
