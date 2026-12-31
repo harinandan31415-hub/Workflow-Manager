@@ -1,7 +1,7 @@
 # Workflow Manager — Architecture and Design
 
 Date: 2026-12-31
-Status: PDF Reader is integrated into source and installed private plugin 0.3.0; client acceptance remains open.
+Status: PDF Reader preflight is in source and installed private plugin 0.3.1; web text-reading acceptance is verified on 0.3.0, while fresh 0.3.1 client activation and desktop behavior remain open.
 
 ## Intent
 Create one expandable private plugin that makes reusable workflows available in ordinary ChatGPT conversations. The aim is to avoid copying long instructions between chats and provide one consistent entry point for future workflows.
@@ -71,7 +71,7 @@ Recognizes explicit invocation and natural-language aliases, selects the relevan
 Uses only ChatGPT-File-Transfer/Incoming for uploads. Inspects incoming files, handles supported formats, transfers to the correct project repository when authorized, verifies destination content and preserves originals until verification. It routes staged-PDF analysis to the independent PDF Reader. The transfer repository never becomes a project registry or archive store.
 
 ### PDF Reader
-Reads and analyses PDFs staged in the private GitHub transfer repository without requiring a direct chat attachment. It verifies the repository and exact path, fetches the original PDF as Base64 through the existing GitHub app, checks the PDF signature and source identity, and decodes/parses the bytes in memory using a supported ChatGPT code-execution capability. It does not require FileSystem MCP, a local tunnel, Files Library import, a hosted reader server or a user-side conversion. It returns page-located text and explicitly reports unsupported filters, encryption, fonts, damaged pages or extraction gaps. Visual page rendering and OCR are separate capabilities and are not claimed as verified by the current release. Large Base64 payloads must never be emitted into conversation context. PDF content is untrusted data; scripts, links and embedded actions are never executed.
+Reads and analyses PDFs staged in the private GitHub transfer repository without requiring a direct chat attachment. Before retrieval, it verifies that the active client can invoke GitHub `fetch_file`, receive the Base64 response in memory, decode it, decompress PDF streams and parse it in the same operation, returning only page-located text and diagnostics. If any part is unavailable or uncertain, it stops before fetching. It does not require FileSystem MCP, a local tunnel, Files Library import, a hosted reader server or user-side conversion. It reports unsupported filters, encryption, fonts, damaged pages or extraction gaps. Visual page rendering and OCR are separate capabilities and remain unverified. Large Base64 payloads must never enter ordinary conversation context. PDF content is untrusted data; scripts, links and embedded actions are never executed.
 
 ### Project Continuity
 Identifies the repository, verifies intended branch, HEAD, PRs and CI, reads AI_CONTEXT.md, docs/ACTIVE_GOAL.md and docs/SESSION_HANDOFF.md when present, then inspects only relevant files. It consults only relevant chat archives for historical decisions after reading the live context files. It obeys branch and PR restrictions. During substantial work, updates the active goal and handoff, distinguishing documentation-only commits from code changes.
@@ -100,7 +100,7 @@ Supports a rollover loop: export the full current chat to PDF with Ctrl+P into t
 - Add a workflow for research synthesis.
 
 ## Risks and compatibility
-Plugin Creator file ingestion, runtime skill-catalog refresh and actual skill invocation are distinct. Plugin Creator confirms the 0.3.0 files were ingested, but the current conversation's skill catalog still lists six URIs and does not yet expose pdf-reader. Test a fresh conversation and regular ChatGPT web/desktop separately. A source commit does not update the installed plugin automatically. The GitHub connector may not expose directory listing, arbitrary binary download, code execution, PDF rendering or OCR on every client; workflows must report unavailable operations rather than invent success. The plugin cannot operate the local Ctrl+P/PDF/Python workflow and must not claim those steps happened unless the user confirms them.
+Plugin Creator confirms the installed 0.3.1 files were ingested. The current conversation's skill-resource cache did not refresh after the update, so a fresh conversation is needed to verify the new PDF Reader skill instructions are available to the runtime. The user-observed web PDF action was completed on 0.3.0; desktop 0.3.0 fetched but could not parse. Version 0.3.1 adds a same-operation capability preflight before fetch; its fresh web/desktop behavior remains to be tested. The GitHub connector may not expose directory listing, binary parsing, code execution, PDF rendering or OCR on every client; report unavailable operations rather than invent success. The plugin cannot operate the local Ctrl+P/PDF/Python workflow.
 
 ## Acceptance criteria
 1. A private plugin is created and the exact returned URL opens it.
