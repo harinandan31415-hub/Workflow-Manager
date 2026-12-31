@@ -5,7 +5,7 @@ Canonical registry for modules packaged in plugin/skills/.
 | Module | Skill path | Responsibility | Activation examples | Dependencies |
 |---|---|---|---|---|
 | Workflow Manager Core | workflow-manager/SKILL.md | Dispatch and shared rules | @Workflow Manager; workflow command | None |
-| File Transfer Manager | file-transfer/SKILL.md | Manage ChatGPT-File-Transfer | Files uploaded; inspect Incoming; transfer files | GitHub app |
+| File Transfer Manager | file-transfer/SKILL.md | Manage ChatGPT-File-Transfer, including guarded native PDF reading | Files uploaded; inspect Incoming; read a staged PDF without manual attachment; transfer files | GitHub app; ChatGPT Files Library tools for PDF workflow when available |
 | Project Continuity | project-continuity/SKILL.md | Resume a project from its own repository | Resume X from GitHub; continue with X | GitHub app |
 | Goal Manager | goal-manager/SKILL.md | One active goal per project | Set/status/pause/resume/change/complete goal | GitHub app |
 | Workflow Authoring | workflow-authoring/SKILL.md | Create and register future modules | Add/create a workflow | None |
