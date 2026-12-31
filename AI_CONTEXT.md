@@ -19,7 +19,7 @@ Maintain the modular private Workflow Manager plugin and make its reusable workf
 
 ## Modules
 - workflow-manager: routing and shared behavior.
-- file-transfer: dedicated ChatGPT-File-Transfer repository only.
+- file-transfer: dedicated ChatGPT-File-Transfer repository only; adds a guarded GitHub-to-ChatGPT Files path for reading original PDFs without manual chat attachment when the current host exposes every required capability.
 - project-continuity: resumes work from each project's own GitHub repository.
 - goal-manager: one active GitHub-backed goal per project.
 - workflow-authoring: creates future modules using core/WORKFLOW_CONTRACT.md.
