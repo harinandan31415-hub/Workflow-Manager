@@ -7,7 +7,8 @@ Updated: 2026-12-31
 - Default branch: `main`.
 - Working branch: `feature/workflow-manager-v0.1`.
 - Implementation commit: `cc51f4757fac6052e8c8805d2f1d3d4bb580a22f8d0a93aa5c90ee2c2551edbf`.
-- Documentation-only finalization commits: `9db4695500284c4b529b495f21198716b2e19db5cadd5c76d1a2789787d3d26f` records the final active goal and handoff; `66b2d67319d71a65d2469cef7240121cc69e543cf08b783a9c103cc421c27112` harmonizes the architecture document with the six-workflow 0.4.1 package.
+- 0.4.1 source-alignment commit: `0c35c6985b67e7e6a13d3e00604dfa62c6acf30d5394e1ca58cff3ce0c34f36f`.
+- Documentation-only finalization commits: `9db4695500284c4b529b495f21198716b2e19db5cadd5c76d1a2789787d3d26f` records the final active goal and handoff; `66b2d67319d71a65d2469cef7240121cc69e543cf08b783a9c103cc421c27112` and `83955a232c3c374bcea3b7ef10261f91298c8708affbf6287dd1ad47f61d1508` finalize the six-workflow architecture wording and goal record.
 - `main` remained at `043961bfe8500adfb6a3b99f22f33750eca70ffd0f83e49a2a855bce5a446185`; it was not modified.
 - No pull requests were open at the last repository check.
 - Continue source work only on `feature/workflow-manager-v0.1` until the user explicitly chooses integration.
@@ -54,7 +55,8 @@ The plugin does not press Ctrl+P, inspect local folders or run the local convert
 ## Validation and CI
 - Repository uses SHA-256 Git object IDs; CI configures `git config --global init.defaultObjectFormat sha256` before checkout.
 - Implementation commit: `cc51f4757fac6052e8c8805d2f1d3d4bb580a22f8d0a93aa5c90ee2c2551edbf`.
-- GitHub Actions run 53016098640: completed successfully on that exact commit. The `Unit tests and plugin structure` job succeeded, including both `Run unit tests` and `Validate plugin package` steps.
+- GitHub Actions run 53016098640: completed successfully on that exact implementation commit. The `Unit tests and plugin structure` job succeeded, including `Run unit tests` and `Validate plugin package`.
+- GitHub Actions run 53016975781: completed successfully on exact source-alignment commit `0c35c6985b67e7e6a13d3e00604dfa62c6acf30d5394e1ca58cff3ce0c34f36f`; the same unit-test and structural-validation steps succeeded.
 - Plugin Creator read-back confirmed version 0.4.1, the unchanged plugin ID, USER scope, PRIVATE discoverability, six skill directories, 16 files, no missing paths and no size-limited paths.
 - Both packaged manifests report version 0.4.1. The GitHub app binding and default prompts are preserved.
 - This validates source CI and package ingestion. It does not independently validate a new-chat UI activation or every client.
@@ -68,7 +70,8 @@ The plugin does not press Ctrl+P, inspect local folders or run the local convert
 
 ## Current checkpoint
 - Implementation commit: `cc51f4757fac6052e8c8805d2f1d3d4bb580a22f8d0a93aa5c90ee2c2551edbf`.
-- CI run: 53016098640 — success.
+- 0.4.1 source-alignment commit: `0c35c6985b67e7e6a13d3e00604dfa62c6acf30d5394e1ca58cff3ce0c34f36f`.
+- CI run: 53016975781 — success on exact source-alignment commit.
 - Installed plugin version: 0.4.1.
 - Installed release: `splugrel_6b369e5bb58881919dd9c7e4b4be4593`.
 - `main` remains untouched.

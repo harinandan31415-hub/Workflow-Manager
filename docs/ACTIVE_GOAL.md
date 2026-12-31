@@ -34,6 +34,7 @@ Maintain and release a reliable six-workflow private ChatGPT Workflow Manager. K
 - Working branch: `feature/workflow-manager-v0.1`.
 - Implementation commit: `cc51f4757fac6052e8c8805d2f1d3d4bb580a22f8d0a93aa5c90ee2c2551edbf`.
 - CI run: https://github.com/harinandan31415-hub/Workflow-Manager/actions/runs/53016098640 — completed successfully on the exact implementation commit; unit-test and plugin-structure steps succeeded.
+- Final 0.4.1 source-alignment commit: `0c35c6985b67e7e6a13d3e00604dfa62c6acf30d5394e1ca58cff3ce0c34f36f`; Actions run 53016975781 passed on that exact commit, including unit tests and structural validation.
 - Base branch `main` remained at `043961bfe8500adfb6a3b99f22f33750eca70ffd0f83e49a2a855bce5a446185`.
 - Existing plugin ID: `plugins_6b33a684ab38819197166667addf3e1a`.
 - Installed version: `0.4.1`; current release ID: `splugrel_6b369e5bb58881919dd9c7e4b4be4593`.
