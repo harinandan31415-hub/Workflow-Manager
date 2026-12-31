@@ -32,6 +32,15 @@ class PdfReaderWorkflowTests(unittest.TestCase):
             with self.subTest(section=section):
                 self.assertIn(section, skill)
 
+    def test_runtime_capability_preflight_precedes_binary_fetch(self) -> None:
+        skill = PDF_SKILL.read_text(encoding="utf-8")
+        self.assertIn("## Runtime capability preflight", skill)
+        preflight = skill.split("## Runtime capability preflight", 1)[1].split("## Procedure", 1)[0]
+        procedure = skill.split("## Procedure", 1)[1].split("## Constraints", 1)[0]
+        self.assertIn("same operation", preflight)
+        self.assertIn("stop before fetching", preflight.lower())
+        self.assertLess(procedure.lower().index("preflight"), procedure.index("fetch_file"))
+
     def test_pdf_reader_uses_existing_github_and_in_memory_processing(self) -> None:
         skill = PDF_SKILL.read_text(encoding="utf-8")
         for required in ("fetch_file", "Base64 encoding", "in memory", "%PDF-", "SHA-256", "page"):
