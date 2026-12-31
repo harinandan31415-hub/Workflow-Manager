@@ -23,7 +23,7 @@ No external tool is required for dispatch. A workflow that needs GitHub must use
 1. Resolve the user's desired outcome, not just isolated keywords.
 2. Select one or more modules from the registry:
    - File Transfer Manager: uploads in ChatGPT-File-Transfer, Incoming inspection, repository housekeeping or file transfers.
-   - PDF Reader: read, search, summarize, compare or visually inspect PDFs stored in ChatGPT-File-Transfer without a manual chat attachment. Use File Transfer Manager first only when a path or repository detail needs resolving.
+   - PDF Reader (`pdf-reader`): read, search, summarize, compare or visually inspect PDFs stored in ChatGPT-File-Transfer without a manual chat attachment. Use File Transfer Manager first only when a path or repository detail needs resolving.
    - Project Continuity: resume a named project, inspect project state, retrieve live context or continue development from GitHub.
    - Goal Manager: set, inspect, pause, resume, change or complete a project goal.
    - Conversation Archive: export the current chat, convert a PDF to Markdown using the user's local tool, file the transcript in the project repository, or prepare for a context-window rollover.
