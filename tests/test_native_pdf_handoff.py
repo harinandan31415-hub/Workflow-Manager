@@ -16,14 +16,15 @@ class NativePdfHandoffContractTests(unittest.TestCase):
         skill = SKILL.read_text(encoding="utf-8")
         self.assertIn("plugin/skills/pdf-reader/SKILL.md", skill)
         self.assertIn("PDF Reader", skill)
-        self.assertNotIn("Files Library import", skill)
+        self.assertIn("does not require FileSystem MCP or assume Files Library import", skill)
 
     def test_pdf_reader_requires_existing_github_and_in_memory_execution(self) -> None:
         skill = PDF_SKILL.read_text(encoding="utf-8")
-        self.assertIn("existing connected GitHub app", skill)
-        self.assertIn("in-memory", skill)
+        self.assertIn("Existing connected GitHub app", skill)
+        self.assertIn("in memory", skill)
         self.assertIn("fetch_file", skill)
-        self.assertNotIn("FileSystem MCP", skill.split("## Constraints", 1)[0].replace("FileSystem MCP", ""))
+        dependencies = skill.split("## Dependencies", 1)[1].split("## Procedure", 1)[0]
+        self.assertIn("No FileSystem MCP", dependencies)
 
     def test_reference_documents_verified_seven_page_fixture(self) -> None:
         reference = REFERENCE.read_text(encoding="utf-8")

@@ -34,11 +34,13 @@ class PdfReaderWorkflowTests(unittest.TestCase):
 
     def test_pdf_reader_uses_existing_github_and_in_memory_processing(self) -> None:
         skill = PDF_SKILL.read_text(encoding="utf-8")
-        for required in ("fetch_file", "encoding=base64", "in memory", "%PDF-", "SHA-256", "page"):
+        for required in ("fetch_file", "Base64 encoding", "in memory", "%PDF-", "SHA-256", "page"):
             with self.subTest(required=required):
                 self.assertIn(required, skill)
-        self.assertIn("FileSystem MCP", skill)
-        self.assertNotIn("Files Library import", skill)
+        dependencies = skill.split("## Dependencies", 1)[1].split("## Procedure", 1)[0]
+        self.assertIn("No FileSystem MCP", dependencies)
+        self.assertIn("Files Library import", dependencies)
+        self.assertIn("is required or assumed", dependencies)
 
     def test_pdf_reader_does_not_expose_payload_or_execute_pdf_content(self) -> None:
         skill = PDF_SKILL.read_text(encoding="utf-8")
@@ -58,8 +60,8 @@ class PdfReaderWorkflowTests(unittest.TestCase):
 
     def test_file_transfer_routes_without_filesystem_mcp(self) -> None:
         content = FILE_TRANSFER.read_text(encoding="utf-8")
-        self.assertIn("pdf-reader/SKILL.md", content)
-        self.assertIn("does not require FileSystem MCP", content)
+        self.assertIn("plugin/skills/pdf-reader/SKILL.md", content)
+        self.assertIn("does not require FileSystem MCP or assume Files Library import", content)
 
     def test_reference_records_real_fixture_and_unverified_visuals(self) -> None:
         content = PDF_REFERENCE.read_text(encoding="utf-8")
