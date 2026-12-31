@@ -17,6 +17,9 @@ jobs:
     name: Unit tests and plugin structure
     runs-on: ubuntu-latest
     steps:
+      - name: Configure Git SHA-256 object format
+        run: git config --global init.defaultObjectFormat sha256
+
       - name: Check out source
         uses: actions/checkout@v4
 
