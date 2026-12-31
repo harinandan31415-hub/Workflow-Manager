@@ -6,6 +6,7 @@ These are manual conversational acceptance scenarios. Structural tests do not pr
 |---|---|---|---|
 | Explicit dispatcher | @Workflow Manager, show available workflows. | workflow-manager | List six modules; no unrelated side effect. |
 | File intake | Files uploaded. Please inspect Incoming. | file-transfer | Inventory Incoming; do not ask for filenames first. |
+| Native PDF reading | Read the PDF in Incoming without me attaching it to chat. | file-transfer | Fetch only a known exact PDF path, verify original bytes before import, import to temporary Files Library storage, read pages and visual images, then clean temporary copies. If a required capability is unavailable, report the exact blocker. |
 | File transfer | Transfer these files into the Merge Gems repo. | file-transfer | Verify destination repository, branch and conflicts; preserve source until destination is verified. |
 | Project resume | Resume Merge Gems from GitHub. | project-continuity + goal-manager | Verify v1-next, HEAD, PRs, CI and context files; load active goal. |
 | Established project | Let's continue our work fast. | project-continuity + goal-manager | Continue established project's active goal concisely without skipping safeguards or tests. |
