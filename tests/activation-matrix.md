@@ -95,3 +95,21 @@ Evidence scope:
 - Does not verify desktop PDF reading, page-image rendering, visual layout fidelity, or OCR for scanned PDFs.
 - Treat the stream/font counts as reported output rather than separately instrumented measurements in this acceptance record.
 - The result called the 64-character GitHub blob identifier "SHA-1"; this is an incorrect algorithm label. Store it only as the GitHub blob SHA.
+
+
+## ChatGPT desktop staged-PDF partial smoke test — 2026-12-31
+
+User ran the installed Workflow Manager PDF-read request in ChatGPT desktop.
+
+Observed result:
+- The plugin located and fetched the exact file from private `harinandan31415-hub/ChatGPT-File-Transfer`, branch `main`, path `Incoming/ChatGPT Export/Build PDF Exporter Extension — PDF (Our Tool 2).pdf`.
+- It verified GitHub blob SHA `81a1bafac118765238ea1200c86d1b7cabe65413fdbc5dd1540336b7d65fb98c`, confirmed `Git LFS pointer: No`, and reported the original unchanged.
+- The available desktop execution environment could not complete Base64 decoding and PDF parsing without moving the large payload into ordinary conversation context. It stopped rather than exposing the payload.
+- It referenced the earlier extraction record for this exact blob but explicitly did not present that as a new completed desktop read.
+
+Evidence scope:
+- Confirms installed Workflow Manager invocation and private GitHub binary retrieval in desktop.
+- Does not confirm decoding, parsing, page-located output or full-document analysis in desktop.
+- Classify as fetch-success / parse-blocked, not full desktop PDF acceptance.
+- This records the particular available execution environment observed on 2026-12-31; it does not prove every desktop runtime is permanently incapable.
+- Do not bypass the limitation by printing Base64 into chat, using FileSystem MCP, introducing credentials, a local tunnel or an unapproved hosted backend.

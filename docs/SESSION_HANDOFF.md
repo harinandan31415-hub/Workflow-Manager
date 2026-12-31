@@ -6,7 +6,7 @@ Updated: 2026-12-31
 - Repository: https://github.com/harinandan31415-hub/Workflow-Manager
 - Default branch: main.
 - Working branch: `feature/workflow-manager-v0.1`.
-- Current branch HEAD: `557bdbbf613e696276900a411d448e198c7e49e06fe3681c558159f8d3c21005` (documentation-only record of successful web PDF Reader acceptance).
+- Pre-update documentation base HEAD: `92c5a703c7aedc0e1ba4d08ea0877540af2f39fa490a59064d8b10d166be87f8`; this session's desktop test record is a documentation-only child commit.
 - Last fully tested source/test checkpoint: `bae2847a7d222cfa5ad91a1220455a939a9aeb12afd99110d7c835a03fd2d84a`.
 - `main` remains at `043961bfe8500adfb6a3b99f22f33750eca70ffd0f83e49a2a855bce5a446185`; it was not modified.
 - No pull requests are open for this repository.
@@ -72,7 +72,7 @@ The extracted transcript records the PDF Exporter requirements, v0.2.0 same-tab/
 - First run `53000386399` failed during checkout because the runner initialized a SHA-1 repository; test steps were skipped. The failure was diagnosed from job logs and fixed.
 - Source/test checkpoint run: `53000687770`, head `bae2847a7d222cfa5ad91a1220455a939a9aeb12afd99110d7c835a03fd2d84a`.
 - Previous branch-HEAD run: `53001587984`, head `8d317453b32491ae5cf1e2b76b987a91c945f30b0e5045fd42ee2efb4489e0d4`; all job steps succeeded.
-- Latest branch-HEAD run: `53004446758`, head `266714218f44bc7e280bea5a785f3092f7bd434f6222d6dbc544e72f3334d8df`; all job steps succeeded.
+- Latest passing Actions run before this documentation update: `53005967264`, head `92c5a703c7aedc0e1ba4d08ea0877540af2f39fa490a59064d8b10d166be87f8`; all job steps succeeded, with `Ran 22 tests in 0.013s`, `OK` and the structural validator passed.
 - Latest job log: `Ran 22 tests in 0.016s`; `OK`; structural validator passed; no error/failure lines.
 - Structural validator: `Workflow Manager validation PASSED: manifest, app binding, skills, module contract and registry are structurally valid.`
 - No failure/error lines were present in the passing job logs.
@@ -85,7 +85,10 @@ The extracted transcript records the PDF Exporter requirements, v0.2.0 same-tab/
 - The staged PDF was fetched again from the private transfer repository using the existing GitHub connection. The decoded payload is 382,839 bytes, begins `%PDF-1.4`, has seven page objects and page-tree count 7, and matches the recorded GitHub blob SHA `81a1bafac118765238ea1200c86d1b7cabe65413fdbc5dd1540336b7d65fb98c`. Base64 line wrapping was removed in memory; no Base64 was emitted.
 - The fresh-web action response reports all seven pages extracted and reviewed; its answer includes page-by-page summaries, 40 successfully decoded streams, eight interpreted Unicode font maps, no decompression failures, two explicit non-embedded image placeholders on pages 2 and 4, no OCR requirement for this text PDF, and the transcript continuation across pages 6–7. This is user-observed runtime output; the individual stream/map counts were not independently re-instrumented in this chat.
 - The response labels the 64-character GitHub blob identifier as SHA-1; avoid repeating that incorrect algorithm label. Use `GitHub blob SHA` only.
-- Test desktop independently; the current user observation now establishes both registry discovery and a successful end-to-end staged-PDF text read in web, but no desktop PDF action result yet.
+- Desktop PDF smoke test (user-observed, 2026-12-31): the installed Workflow Manager located and fetched the exact staged PDF from private `ChatGPT-File-Transfer`, branch `main`, under `Incoming/ChatGPT Export/`. It verified the recorded GitHub blob SHA `81a1bafac118765238ea1200c86d1b7cabe65413fdbc5dd1540336b7d65fb98c`, `Git LFS pointer: No`, and reported the original unchanged.
+- The desktop execution environment then reported that it could not decode the Base64 and parse the PDF without moving the large payload into ordinary conversation context. It stopped rather than exposing the payload and explicitly did not claim a new extraction.
+- Classify this as **fetch-success / parse-blocked**, not a full desktop acceptance pass. The previously verified web extraction is not counted as a desktop result.
+- Next diagnostic: determine whether desktop has an approved same-call code-execution path that can invoke GitHub fetch and parse bytes entirely in memory. Do not bypass the limitation with Base64 in chat, FileSystem MCP, extra credentials, a local tunnel or a hosted backend. If no route exists, record desktop as fetch-only for staged PDFs on this release; web remains the verified full-reading client.
 - Visual PDF page rendering and scanned-PDF OCR are not verified; do not present text extraction as visual analysis.
 - End-to-end action tests for all modules remain distinct from unit tests and source-package validation.
 
@@ -113,4 +116,4 @@ The plugin cannot itself press Ctrl+P, inspect the local PDFs folder or execute 
 - No repository visibility change was performed.
 
 ## Next action
-Run the identical staged-PDF read/summarize request through the installed Workflow Manager in ChatGPT desktop. Check for seven-page coverage, page references, extraction diagnostics and accurate visual/OCR caveats. Then assess availability of native PDF page rendering without using FileSystem MCP. Keep source work on `feature/workflow-manager-v0.1`; do not modify `main`.
+Investigate the desktop same-call code-execution limitation. Verify whether the desktop host exposes an approved capability that can invoke the connected GitHub fetch action and process the PDF entirely in memory. Preserve the no-Base64-in-chat and no-FileSystem-MCP constraints. If desktop cannot provide this route, document the compatibility boundary (web supports full reading; desktop currently fetch-only) rather than claiming full desktop support. Assess native visual rendering separately. Keep source work on `feature/workflow-manager-v0.1`; do not modify `main`.

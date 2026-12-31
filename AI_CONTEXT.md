@@ -34,7 +34,7 @@ Maintain the modular private Workflow Manager plugin and make its reusable workf
 - Use the existing connected GitHub app to fetch an exact repository path as Base64, then decode and parse the original bytes in memory in a supported ChatGPT code-execution environment without emitting the Base64 into the conversation.
 - Keep parsing in memory. Do not require FileSystem MCP, Files Library import, a local tunnel, a hosted MCP backend, or user-side conversion.
 - PDF text extraction was verified on the seven-page staged PDF named in docs/ACTIVE_GOAL.md on 2026-12-31. The exact source byte count, GitHub blob SHA and page-extraction scope are recorded there.
-- Fresh ChatGPT web acceptance is now verified: the installed plugin listed all seven workflows and completed an explicit staged-PDF text-reading request without a direct attachment. Desktop activation, visual page rendering and scanned-PDF OCR remain separate acceptance criteria; never claim them verified until tested.
+- Fresh ChatGPT web acceptance is verified: the installed plugin listed all seven workflows and completed an explicit staged-PDF text-reading request without a direct attachment. A subsequent desktop PDF test successfully fetched the private GitHub blob but could not decode/parse it in the available execution environment without moving large Base64 into ordinary conversation context; the run stopped safely. Full desktop reading, visual page rendering and scanned-PDF OCR remain unverified.
 - If the active runtime cannot safely retrieve and parse the binary in memory, stop. Never dump large Base64 into conversation context or guess a substitute file path.
 
 ## Standard conversation rollover
@@ -67,7 +67,7 @@ Run `python -m unittest discover -s tests -v` and `python tests/validate_plugin.
 
 ## Current PDF Reader acceptance
 - The existing private personal plugin was updated to 0.3.0; Plugin Creator read-back confirms seven skills, 18 files, and zero missing or size-limited paths.
-- A fresh ChatGPT web conversation listed all seven workflows and exposed the exact `skills://plugins/workflow-manager/pdf-reader` URI. In a subsequent explicit request, the installed plugin fetched and processed the staged seven-page PDF in memory, returning page-by-page summaries and extraction diagnostics without a direct attachment. This is user-observed web end-to-end acceptance; desktop remains untested.
+- A fresh ChatGPT web conversation listed all seven workflows and exposed the exact `skills://plugins/workflow-manager/pdf-reader` URI. In a subsequent explicit request, the installed plugin fetched and processed the staged seven-page PDF in memory, returning page-by-page summaries and extraction diagnostics without a direct attachment. This is user-observed web end-to-end acceptance. The desktop test fetched the same exact private blob and confirmed it was not an LFS pointer, but execution stopped before decoding/parsing because no safe same-call in-memory processing route was available in that desktop run.
 - GitHub Actions run 53000687770 passed on source/test checkpoint `bae2847a7d222cfa5ad91a1220455a939a9aeb12afd99110d7c835a03fd2d84a`: 22 tests and the structural validator passed.
 - Actions run `53001587984` passed on documentation-only HEAD `8d317453b32491ae5cf1e2b76b987a91c945f30b0e5045fd42ee2efb4489e0d4`: 22 unit tests and the structural validator passed.
 - Latest Actions run `53004446758` passed on documentation-only HEAD `266714218f44bc7e280bea5a785f3092f7bd434f6222d6dbc544e72f3334d8df`: 22 unit tests and the structural validator passed.
