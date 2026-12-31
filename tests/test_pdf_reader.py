@@ -75,11 +75,17 @@ class PdfReaderWorkflowTests(unittest.TestCase):
             with self.subTest(required=required):
                 self.assertIn(required, content)
 
-    def test_manifest_package_version_and_prompt_are_updated(self) -> None:
+    def test_manifest_version_changes_and_existing_prompts_are_preserved(self) -> None:
         manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
         self.assertEqual(manifest["version"], "0.3.0")
         prompts = manifest["extensions"]["com.openai"]["interface"]["defaultPrompt"]
-        self.assertTrue(any("Read a PDF" in prompt for prompt in prompts))
+        self.assertEqual(prompts, [
+            "Help me choose and run a workflow.",
+            "Let's continue with a project from GitHub.",
+            "Archive this conversation for a project.",
+            "Help me add a new workflow module.",
+        ])
+        self.assertIn("pdf-reader", manifest["keywords"])
 
 
 if __name__ == "__main__":

@@ -4,7 +4,7 @@
     "email": "harinandanm@christnagarschoolicse.edu.in",
     "name": "Harinandan M"
   },
-  "description": "A private modular ChatGPT plugin for reusable workflows, PDF reading, GitHub-backed project continuity, goal management and conversation archiving.",
+  "description": "A modular private ChatGPT plugin for reusable workflows, GitHub-backed project continuity, goal management and conversation archiving.",
   "extensions": {
     "com.openai": {
       "apps": "./.app.json",
@@ -13,14 +13,13 @@
         "category": "Productivity",
         "defaultPrompt": [
           "Help me choose and run a workflow.",
-          "Read a PDF from ChatGPT-File-Transfer without a direct chat attachment.",
           "Let's continue with a project from GitHub.",
           "Archive this conversation for a project.",
           "Help me add a new workflow module."
         ],
         "developerName": "Harinandan M",
         "displayName": "Workflow Manager",
-        "longDescription": "A modular manager for reusable workflows in regular ChatGPT conversations. It includes file transfer, direct in-memory PDF reading from GitHub staging, GitHub-backed project continuity, goal management, workflow authoring and conversation archiving for context-window rollover.",
+        "longDescription": "A modular manager for reusable workflows in regular ChatGPT conversations. It includes file transfer, GitHub-backed project continuity, goal management, workflow authoring and conversation archiving for context-window rollover.",
         "shortDescription": "Reusable ChatGPT workflows"
       }
     }
