@@ -6,8 +6,7 @@ Updated: 2026-12-31
 - Repository: https://github.com/harinandan31415-hub/Workflow-Manager
 - Default branch: main.
 - Working branch: `feature/workflow-manager-v0.1`.
-- Pre-documentation-release HEAD: `b808a0931ce803449260dd5228e8ecd116cc87fdb806811822c0ae8159719188` (0.3.1 source and manifest validation checkpoint).
-- Last fully tested source/test checkpoint: `bae2847a7d222cfa5ad91a1220455a939a9aeb12afd99110d7c835a03fd2d84a`.
+- Current source/test checkpoint: `b808a0931ce803449260dd5228e8ecd116cc87fdb806811822c0ae8159719188` (0.3.1 manifest and runtime preflight; 23 tests and validator passed).
 - `main` remains at `043961bfe8500adfb6a3b99f22f33750eca70ffd0f83e49a2a855bce5a446185`; it was not modified.
 - No pull requests are open for this repository.
 - Current branch work remains on feature/workflow-manager-v0.1; do not move changes to main without the user's explicit integration decision.
@@ -81,7 +80,7 @@ The extracted transcript records the PDF Exporter requirements, v0.2.0 same-tab/
 
 ## Runtime/client acceptance still open
 - Fresh ChatGPT web conversation: the user invoked installed Workflow Manager 0.3.0 and received a seven-workflow registry list, including PDF Reader.
-- The current runtime skill catalog returns the exact URI `skills://plugins/workflow-manager/pdf-reader`, and its skill instructions were read successfully. This corroborates runtime discovery.
+- The 0.3.0 runtime catalog exposed the PDF Reader URI and its skill instructions were readable. After the 0.3.1 package update, Plugin Creator read-back confirms the new files, but this conversation's skill-resource cache did not refresh: reads of the listed PDF Reader URI returned Resource not found. A fresh conversation is required to verify installed 0.3.1 skill availability and preflight behavior.
 - The user then ran the explicit read/summarize prompt in a fresh ChatGPT web conversation. The installed plugin returned a full seven-page summary, page-by-page findings, extraction diagnostics and explicit text/visual/OCR limitations without requiring an attachment. Record this as a successful user-observed web end-to-end action test.
 - The staged PDF was fetched again from the private transfer repository using the existing GitHub connection. The decoded payload is 382,839 bytes, begins `%PDF-1.4`, has seven page objects and page-tree count 7, and matches the recorded GitHub blob SHA `81a1bafac118765238ea1200c86d1b7cabe65413fdbc5dd1540336b7d65fb98c`. Base64 line wrapping was removed in memory; no Base64 was emitted.
 - The fresh-web action response reports all seven pages extracted and reviewed; its answer includes page-by-page summaries, 40 successfully decoded streams, eight interpreted Unicode font maps, no decompression failures, two explicit non-embedded image placeholders on pages 2 and 4, no OCR requirement for this text PDF, and the transcript continuation across pages 6–7. This is user-observed runtime output; the individual stream/map counts were not independently re-instrumented in this chat.
@@ -114,9 +113,9 @@ The plugin cannot itself press Ctrl+P, inspect the local PDFs folder or execute 
 - ChatGPT-File-Transfer remains exclusively for file exchange; it is not a chat-archive store.
 
 ## Current source change classification
-- Current source/test checkpoint `bae2847...` includes the PDF Reader module, CI SHA-256 checkout fix, preserved plugin presentation, and source tests.
+- Current source/test checkpoint `b808a093...` includes the PDF Reader runtime preflight, 0.3.1 source manifest, regression test and passing 23-test suite.
 - This handoff refresh is documentation-only.
-- The installed private plugin 0.3.0 was updated and verified separately through Plugin Creator.
+- The installed private plugin 0.3.1 was updated and verified separately through Plugin Creator; 18 files, zero missing and zero size-limited paths.
 - No FileSystem MCP operation, new credential, hosted MCP service, ChatGPT-File-Transfer write or project-repository edit was used.
 - No repository visibility change was performed.
 

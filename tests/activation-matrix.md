@@ -120,4 +120,18 @@ Evidence scope:
 
 The desktop 0.3.0 smoke test showed a fetch-success / parse-blocked sequence. The revised source skill requires a same-operation capability preflight before fetching. A client must prove it can invoke GitHub retrieval, retain the response in memory, decode/decompress/parse it, and return only page-located text. If any part is missing or uncertain, stop before `fetch_file`.
 
-The regression test was first committed without the skill change and failed on the missing preflight section (Actions run `53008123049`). The follow-up skill change must make that focused test pass while preserving all existing payload privacy and no-FileSystem-MCP assertions.
+The regression test was first committed without the skill change and failed on the missing preflight section (Actions run `53008123049`). The source change then made that focused test pass while preserving all payload-privacy and no-FileSystem-MCP assertions. Final 0.3.1 source validation run `53008642073` passed all 23 unit tests and the structural validator.
+
+
+## Workflow Manager 0.3.1 private release read-back — 2026-12-31
+
+Plugin Creator confirmed the existing private personal plugin was updated to version 0.3.1.
+
+- Existing plugin ID and URL were preserved.
+- Scope remains USER and discoverability remains PRIVATE.
+- Root `plugin.json` and compatibility `.codex-plugin/plugin.json` both report 0.3.1.
+- PDF Reader skill and `reader-capabilities.md` include the same-operation runtime capability preflight.
+- Existing GitHub app binding and default prompts were preserved.
+- Inventory contains 18 files across seven workflow directories, with zero missing paths and zero size-limited paths.
+
+The source/test checkpoint `b808a0931ce803449260dd5228e8ecd116cc87fdb806811822c0ae8159719188` passed Actions run `53008642073`: 23 unit tests and the structural validator passed. The fresh 0.3.1 runtime preflight behavior still needs web and desktop validation because this conversation's skill-resource cache did not refresh after the release.
