@@ -70,8 +70,9 @@ The extracted transcript records the PDF Exporter requirements, v0.2.0 same-tab/
 - It configures `git config --global init.defaultObjectFormat sha256` before checkout because this repository uses SHA-256 Git object IDs.
 - First run `53000386399` failed during checkout because the runner initialized a SHA-1 repository; test steps were skipped. The failure was diagnosed from job logs and fixed.
 - Source/test checkpoint run: `53000687770`, head `bae2847a7d222cfa5ad91a1220455a939a9aeb12afd99110d7c835a03fd2d84a`.
-- Latest branch-HEAD run: `53001587984`, head `8d317453b32491ae5cf1e2b76b987a91c945f30b0e5045fd42ee2efb4489e0d4`; all job steps succeeded.
-- Latest job log: `Ran 22 tests in 0.008s`; `OK`; structural validator passed; no error/failure lines.
+- Previous branch-HEAD run: `53001587984`, head `8d317453b32491ae5cf1e2b76b987a91c945f30b0e5045fd42ee2efb4489e0d4`; all job steps succeeded.
+- Latest branch-HEAD run: `53004446758`, head `266714218f44bc7e280bea5a785f3092f7bd434f6222d6dbc544e72f3334d8df`; all job steps succeeded.
+- Latest job log: `Ran 22 tests in 0.016s`; `OK`; structural validator passed; no error/failure lines.
 - Structural validator: `Workflow Manager validation PASSED: manifest, app binding, skills, module contract and registry are structurally valid.`
 - No failure/error lines were present in the passing job logs.
 - The later documentation-only checkpoint is recorded separately from this tested source checkpoint.
@@ -79,9 +80,11 @@ The extracted transcript records the PDF Exporter requirements, v0.2.0 same-tab/
 ## Runtime/client acceptance still open
 - Fresh ChatGPT web conversation: the user invoked the installed Workflow Manager and received a seven-workflow registry list, including PDF Reader.
 - The current runtime skill catalog returns the exact URI `skills://plugins/workflow-manager/pdf-reader`, and its skill instructions were read successfully. This corroborates runtime discovery.
+- The user then ran the explicit read/summarize prompt in a fresh ChatGPT web conversation. The installed plugin returned a full seven-page summary, page-by-page findings, extraction diagnostics and explicit text/visual/OCR limitations without requiring an attachment. Record this as a successful user-observed web end-to-end action test.
 - The staged PDF was fetched again from the private transfer repository using the existing GitHub connection. The decoded payload is 382,839 bytes, begins `%PDF-1.4`, has seven page objects and page-tree count 7, and matches the recorded GitHub blob SHA `81a1bafac118765238ea1200c86d1b7cabe65413fdbc5dd1540336b7d65fb98c`. Base64 line wrapping was removed in memory; no Base64 was emitted.
-- The matching fixture's complete seven-page text extraction was verified in the earlier in-memory parser test. The current fresh-chat registry response does not by itself prove automatic PDF Reader action routing; run an explicit read/summarize request in the fresh web chat and inspect the page-located result.
-- Test desktop independently; the current user observation establishes web registry discovery only.
+- The fresh-web action response reports all seven pages extracted and reviewed; its answer includes page-by-page summaries, 40 successfully decoded streams, eight interpreted Unicode font maps, no decompression failures, two explicit non-embedded image placeholders on pages 2 and 4, no OCR requirement for this text PDF, and the transcript continuation across pages 6–7. This is user-observed runtime output; the individual stream/map counts were not independently re-instrumented in this chat.
+- The response labels the 64-character GitHub blob identifier as SHA-1; avoid repeating that incorrect algorithm label. Use `GitHub blob SHA` only.
+- Test desktop independently; the current user observation now establishes both registry discovery and a successful end-to-end staged-PDF text read in web, but no desktop PDF action result yet.
 - Visual PDF page rendering and scanned-PDF OCR are not verified; do not present text extraction as visual analysis.
 - End-to-end action tests for all modules remain distinct from unit tests and source-package validation.
 
@@ -109,4 +112,4 @@ The plugin cannot itself press Ctrl+P, inspect the local PDFs folder or execute 
 - No repository visibility change was performed.
 
 ## Next action
-In the fresh ChatGPT web conversation, request a full read and summary of `Incoming/ChatGPT Export/Build PDF Exporter Extension — PDF (Our Tool 2).pdf` without attaching it; verify that the installed plugin routes to PDF Reader and returns page-located content. Test the same operational path in desktop separately. Then investigate native PDF visual rendering and decide whether OCR remains unsupported. Keep source work on `feature/workflow-manager-v0.1`; do not modify `main`.
+Run the identical staged-PDF read/summarize request through the installed Workflow Manager in ChatGPT desktop. Check for seven-page coverage, page references, extraction diagnostics and accurate visual/OCR caveats. Then assess availability of native PDF page rendering without using FileSystem MCP. Keep source work on `feature/workflow-manager-v0.1`; do not modify `main`.

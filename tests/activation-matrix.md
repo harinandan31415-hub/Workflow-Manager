@@ -77,3 +77,21 @@ Evidence scope:
 - Confirms fresh-conversation web discovery of the seven-workflow registry and the runtime PDF Reader skill.
 - Does not yet verify that an explicit staged-PDF read request is automatically routed and completed by the installed plugin.
 - Does not verify desktop, visual rendering, or OCR; those remain separate acceptance tests.
+
+
+## Fresh ChatGPT web staged-PDF action smoke test — 2026-12-31
+
+User prompt (in a fresh chat with the installed Workflow Manager): read and summarize `Incoming/ChatGPT Export/Build PDF Exporter Extension — PDF (Our Tool 2).pdf` directly from ChatGPT-File-Transfer, without attaching it; read every page and preserve page references.
+
+User-observed result:
+- The plugin reported successful retrieval from the private `harinandan31415-hub/ChatGPT-File-Transfer` repository, branch `main`, and analysis of all seven physical pages.
+- It returned a page-by-page summary for pages 1–7, then findings, milestones and outstanding validation needs from the document.
+- It reported 40 streams decoded, eight embedded Unicode font maps interpreted, zero stream decompression failures, two non-embedded image placeholders (pages 2 and 4), no OCR requirement for this text-based PDF, and a transcript continuation over pages 6–7.
+- It explicitly stated that visual rendering was not performed and did not pretend the image placeholders had been inspected.
+- The original staged PDF was reported unchanged.
+
+Evidence scope:
+- Confirms successful user-observed end-to-end staged-PDF text reading in ChatGPT web through the installed plugin, including retrieval, in-memory processing, page coverage and useful document-level analysis.
+- Does not verify desktop PDF reading, page-image rendering, visual layout fidelity, or OCR for scanned PDFs.
+- Treat the stream/font counts as reported output rather than separately instrumented measurements in this acceptance record.
+- The result called the 64-character GitHub blob identifier "SHA-1"; this is an incorrect algorithm label. Store it only as the GitHub blob SHA.
