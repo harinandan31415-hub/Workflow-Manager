@@ -7,45 +7,53 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "plugin" / "skills" / "file-transfer" / "SKILL.md"
 REFERENCE = ROOT / "plugin" / "skills" / "file-transfer" / "references" / "native-pdf-handoff.md"
+PDF_SKILL = ROOT / "plugin" / "skills" / "pdf-reader" / "SKILL.md"
 MATRIX = ROOT / "tests" / "activation-matrix.md"
 
 
 class NativePdfHandoffContractTests(unittest.TestCase):
-    def test_file_transfer_skill_routes_pdf_reads_to_reference(self) -> None:
+    def test_file_transfer_routes_pdf_content_to_pdf_reader(self) -> None:
         skill = SKILL.read_text(encoding="utf-8")
-        self.assertIn("references/native-pdf-handoff.md", skill)
-        self.assertIn("without manual chat attachment", skill)
-        self.assertIn("Files Library", skill)
+        self.assertIn("plugin/skills/pdf-reader/SKILL.md", skill)
+        self.assertIn("PDF Reader", skill)
+        self.assertNotIn("Files Library import", skill)
 
-    def test_reference_requires_every_runtime_capability(self) -> None:
+    def test_pdf_reader_requires_existing_github_and_in_memory_execution(self) -> None:
+        skill = PDF_SKILL.read_text(encoding="utf-8")
+        self.assertIn("existing connected GitHub app", skill)
+        self.assertIn("in-memory", skill)
+        self.assertIn("fetch_file", skill)
+        self.assertNotIn("FileSystem MCP", skill.split("## Constraints", 1)[0].replace("FileSystem MCP", ""))
+
+    def test_reference_documents_verified_seven_page_fixture(self) -> None:
         reference = REFERENCE.read_text(encoding="utf-8")
         for required in (
-            "Capability gate",
-            "binary-safe content",
-            "temporary",
-            "Files Library",
-            "native page reader",
+            "Verified connector facts",
+            "382,839 bytes",
+            "%PDF-1.4",
+            "seven page objects",
+            "all seven pages",
+            "visual",
+            "not yet been verified",
         ):
             with self.subTest(required=required):
                 self.assertIn(required, reference)
 
-    def test_reference_never_guesses_paths_or_routes_large_base64(self) -> None:
+    def test_reference_does_not_require_files_import_or_filesystem_mcp(self) -> None:
         reference = REFERENCE.read_text(encoding="utf-8")
-        self.assertIn("Never guess a filename", reference)
-        self.assertIn("Do not route large Base64 payloads", reference)
-        self.assertIn("Contents: read permission", reference)
+        self.assertIn("does not require", reference)
+        self.assertIn("FileSystem MCP", reference)
+        self.assertNotIn("programmatic Files Library import", reference)
 
-    def test_reference_preserves_source_and_cleans_temporary_copies(self) -> None:
+    def test_reference_never_routes_base64_through_conversation(self) -> None:
         reference = REFERENCE.read_text(encoding="utf-8")
-        self.assertIn("Preserve the GitHub original", reference)
-        self.assertIn("delete the temporary Library folder/file", reference)
-        self.assertIn("SHA-256", reference)
-        self.assertIn("The Files service may reserialize the PDF", reference)
+        self.assertIn("Never print, log, stream or return the Base64 payload", reference)
 
-    def test_activation_matrix_covers_native_pdf_reading(self) -> None:
+    def test_activation_matrix_covers_staged_and_visual_pdf_reading(self) -> None:
         matrix = MATRIX.read_text(encoding="utf-8")
-        self.assertIn("Native PDF reading", matrix)
-        self.assertIn("If a required capability is unavailable", matrix)
+        self.assertIn("Staged PDF reading", matrix)
+        self.assertIn("Staged PDF visual review", matrix)
+        self.assertIn("FileSystem MCP", matrix)
 
 
 if __name__ == "__main__":

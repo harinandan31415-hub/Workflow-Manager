@@ -5,7 +5,7 @@ A private, modular ChatGPT plugin for discovering and running reusable workflows
 ## Installed private plugin
 
 - Plugin: Workflow Manager
-- Version: 0.2.0
+- Installed version: 0.2.0 (source package is being prepared for 0.3.0)
 - Scope: personal (USER)
 - Discoverability: PRIVATE
 - Plugin URL: https://chatgpt.com/plugins/plugins_6b33a684ab38819197166667addf3e1a
@@ -15,7 +15,8 @@ The installed release is tracked separately from this GitHub source. Changes com
 ## Modules
 
 - Workflow Manager Core: intent recognition and dispatch.
-- File Transfer Manager: the dedicated ChatGPT-File-Transfer repository.
+- File Transfer Manager: the dedicated ChatGPT-File-Transfer repository and safe transfers.
+- PDF Reader: direct in-memory reading and analysis of staged PDFs through the existing GitHub connection, without FileSystem MCP or manual chat attachment.
 - Project Continuity: resumes work from each project's own GitHub repository.
 - Goal Manager: one active GitHub-backed goal per project.
 - Workflow Authoring: creates and registers future modules.

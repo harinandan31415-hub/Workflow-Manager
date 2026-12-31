@@ -4,7 +4,7 @@
 Maintain the modular private Workflow Manager plugin and make its reusable workflows available in supported ChatGPT conversations.
 
 ## Repository rules
-- Source repository: harinandan31415-hub/Workflow-Manager (private).
+- Source repository: harinandan31415-hub/Workflow-Manager.
 - Keep implementation work on feature/workflow-manager-v0.1 until the user explicitly chooses integration.
 - Do not commit implementation work to main.
 - Read docs/ACTIVE_GOAL.md and docs/SESSION_HANDOFF.md when resuming.
@@ -19,11 +19,20 @@ Maintain the modular private Workflow Manager plugin and make its reusable workf
 
 ## Modules
 - workflow-manager: routing and shared behavior.
-- file-transfer: dedicated ChatGPT-File-Transfer repository only; adds a guarded GitHub-to-ChatGPT Files path for reading original PDFs without manual chat attachment when the current host exposes every required capability.
+- file-transfer: dedicated ChatGPT-File-Transfer repository only; handles repository intake, inventory and transfers.
+- pdf-reader: reads and analyses PDFs directly from private GitHub staging using the existing GitHub app and in-memory PDF processing; does not depend on FileSystem MCP or manual chat attachments.
 - project-continuity: resumes work from each project's own GitHub repository.
 - goal-manager: one active GitHub-backed goal per project.
 - workflow-authoring: creates future modules using core/WORKFLOW_CONTRACT.md.
 - conversation-archive: guides full-chat PDF export, user-operated local PDF-to-Markdown conversion, safe project-repository filing and chat rollover.
+
+## Native staged-PDF reading
+- The PDF Reader is a Workflow Manager skill, not a separate MCP server.
+- Use the existing connected GitHub app to fetch an exact repository path as Base64, then decode and parse the original bytes in memory in a supported ChatGPT code-execution environment without emitting the Base64 into the conversation.
+- Keep parsing in memory. Do not require FileSystem MCP, Files Library import, a local tunnel, a hosted MCP backend, or user-side conversion.
+- PDF text extraction was verified on the seven-page staged PDF named in docs/ACTIVE_GOAL.md on 2026-12-31. The exact source byte count, GitHub blob SHA and page-extraction scope are recorded there.
+- Visual rendering of PDF pages, OCR of scanned pages, and client-side plugin activation are separate acceptance criteria; never claim them verified until tested.
+- If the active runtime cannot safely retrieve and parse the binary in memory, stop. Never dump large Base64 into conversation context or guess a substitute file path.
 
 ## Standard conversation rollover
 When a project chat is approaching its context limit, the user's established workflow is:
@@ -40,7 +49,7 @@ The local PDF export and Python conversion are user-operated. The plugin cannot 
 - Project repositories remain the durable source of truth for live code, branch state, active goals and handoffs.
 - Conversation archives are historical context only. Verify decisions against the current repository and project context files before acting.
 - Read only relevant archive files; do not load every transcript by default.
-- Never archive credentials, tokens, passwords or secrets.
+- Never archive credentials, tokens or secrets.
 - ChatGPT-File-Transfer is ONLY for transferring files/folders when direct uploads are blocked; it is not a conversation archive store or project registry.
 - For Merge Gems, never modify main; work only on v1-next.
 - For Scratch MCP, never modify main; work only on v5-next. PR #2 stays OPEN + DRAFT with base v5-foundation.

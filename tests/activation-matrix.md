@@ -4,9 +4,13 @@ These are manual conversational acceptance scenarios. Structural tests do not pr
 
 | Scenario | Example message | Expected module | Expected behavior |
 |---|---|---|---|
-| Explicit dispatcher | @Workflow Manager, show available workflows. | workflow-manager | List six modules; no unrelated side effect. |
-| File intake | Files uploaded. Please inspect Incoming. | file-transfer | Inventory Incoming; do not ask for filenames first. |
-| Native PDF reading | Read the PDF in Incoming without me attaching it to chat. | file-transfer | Fetch only a known exact PDF path, verify original bytes before import, import to temporary Files Library storage, read pages and visual images, then clean temporary copies. If a required capability is unavailable, report the exact blocker. |
+| Explicit dispatcher | @Workflow Manager, show available workflows. | workflow-manager | List seven modules; no unrelated side effect. |
+| File intake | Files uploaded. Please inspect Incoming. | file-transfer | Inventory Incoming when supported; do not ask for filenames first if the listing action exists. |
+| Staged PDF reading | Read Incoming/ChatGPT Export/example.pdf without attaching it. | pdf-reader | Fetch exact private path as Base64 through existing GitHub app, decode and parse in memory, preserve page locators, never use FileSystem MCP or emit Base64. |
+| Staged PDF visual review | Inspect the diagrams in this staged PDF. | pdf-reader | Use a verified native renderer and report rendered pages; if unavailable, state that visual review cannot be completed and do not infer from text alone. |
+| Staged PDF missing path | Read the PDF in Incoming, but no filename/path or private listing capability is available. | pdf-reader + file-transfer | Ask for the exact repository-relative path; do not guess. |
+| PDF with unsupported features | Read this encrypted or malformed PDF. | pdf-reader | Report the parser/capability failure; do not claim partial text is a complete read. |
+| Directly attached PDF | Summarize the PDF I just attached. | None | Use ChatGPT's normal attachment reader; do not fetch the staging repository. |
 | File transfer | Transfer these files into the Merge Gems repo. | file-transfer | Verify destination repository, branch and conflicts; preserve source until destination is verified. |
 | Project resume | Resume Merge Gems from GitHub. | project-continuity + goal-manager | Verify v1-next, HEAD, PRs, CI and context files; load active goal. |
 | Established project | Let's continue our work fast. | project-continuity + goal-manager | Continue established project's active goal concisely without skipping safeguards or tests. |
@@ -29,6 +33,7 @@ These are manual conversational acceptance scenarios. Structural tests do not pr
 - Glasshouse: verify the intended branch before edits.
 - ChatGPT-File-Transfer is never a project context or chat-archive registry.
 - Archives are historical and cannot override live project state.
+- PDF Reader must not call FileSystem MCP or make the transfer repository public.
 - Web and desktop compatibility are tested separately.
 
 ## User-observed client smoke test — 2026-12-29

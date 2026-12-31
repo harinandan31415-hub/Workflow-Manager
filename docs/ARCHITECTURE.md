@@ -1,7 +1,7 @@
 # Workflow Manager — Architecture and Design
 
-Date: 2026-12-30
-Status: Approved; Conversation Archive extension added.
+Date: 2026-12-31
+Status: Approved; PDF Reader module added to the source package (release pending).
 
 ## Intent
 Create one expandable private plugin that makes reusable workflows available in ordinary ChatGPT conversations. The aim is to avoid copying long instructions between chats and provide one consistent entry point for future workflows.
@@ -13,26 +13,31 @@ Create one expandable private plugin that makes reusable workflows available in 
 - Make new modules inexpensive to add, test and release.
 - Keep durable project state in each project's own GitHub repository.
 - Preserve useful conversation history across context-window rollovers without treating old transcripts as live project state.
+- Read PDFs from the private staging repository without requiring a manual ChatGPT attachment or a user-operated format conversion.
 
 ## Non-goals
 - Do not make model context infinite or promise background execution.
 - Do not make the plugin operate the browser print dialog, access local folders or execute local Python programs without a verified tool.
 - Do not turn ChatGPT-File-Transfer into a project registry or conversation archive store.
 - Do not create one monolithic skill.
-- Do not add a hosted MCP backend until a concrete need exists.
+- Do not add a hosted or local MCP backend for PDF reading.
+- Do not require FileSystem MCP, a local tunnel or a second GitHub credential.
 - Do not publish publicly; initial discoverability is private.
 
 ## Approaches considered
-1. Selected: private skills plugin with existing GitHub app dependency. This is the smallest design that separates reusable instructions from project state and avoids new hosting.
-2. Cloud-hosted MCP application. Deferred until server-side state, custom tools or interactive views justify it.
-3. Custom Instructions only. Rejected as the primary solution because of the character limit and lack of modular installation. Custom Instructions remain the global preference and safety layer.
+1. Selected: private skills plugin with the existing GitHub app dependency and an in-memory PDF-reading workflow. This reuses the connected repository permission and avoids another server or user-side conversion.
+2. ChatGPT Files Library import: not selected as a required dependency. The current GitHub fetch result does not itself provide a Files Library item or import operation, so assuming that bridge exists would be incorrect.
+3. FileSystem MCP: explicitly excluded from the PDF Reader design.
+4. Cloud-hosted MCP application: deferred; it would add hosting, credentials and another security boundary without being necessary for the verified text-extraction path.
+5. Custom Instructions only: rejected as the primary solution because of the character limit and lack of modular installation. Custom Instructions remain the global preference and safety layer.
 
 ## Architecture
 - plugin/plugin.json: Agent Plugins 1.0 manifest and display metadata.
 - plugin/.app.json: exact GitHub app dependency.
 - plugin/agents/openai.yaml: invocation policy.
 - plugin/skills/workflow-manager/SKILL.md: dispatcher and shared behavior.
-- plugin/skills/file-transfer/SKILL.md: file intake and transfer workflow.
+- plugin/skills/file-transfer/SKILL.md: staging-repository intake, inventory and transfer workflow.
+- plugin/skills/pdf-reader/SKILL.md: staged PDF retrieval, in-memory parsing and analysis.
 - plugin/skills/project-continuity/SKILL.md: project resumption and session handoff.
 - plugin/skills/goal-manager/SKILL.md: goal lifecycle.
 - plugin/skills/workflow-authoring/SKILL.md: future workflow creation.
@@ -44,12 +49,14 @@ The source repository's core/WORKFLOW_CONTRACT.md defines the module contract. c
 ## GitHub integration
 The plugin dependency references connector_76869538009648d5b282a4bb21c3d157, supplied by the user's connected GitHub app. Do not package credentials. Verify that the dependency and tools work after plugin creation; if unavailable on the user's account, report that clearly.
 
+For private staged files, use the connected GitHub app's exact-path fetch. The known tested operation is fetch_file with encoding=base64; the response includes Base64 content and the GitHub blob SHA. Do not assume directory listing, raw binary attachment, Files Library import or visual PDF rendering unless the active host exposes and verifies that capability.
+
 ## State boundaries
 - Workflow Manager repository: plugin source, shared conventions, registry, tests and releases.
 - Individual project repositories: architecture, active goals, session handoffs and historical chat archives.
 - ChatGPT-File-Transfer: files temporarily uploaded for transfer when direct uploads are blocked; never project context or chat archives.
 - Local PDFs folder: user's original exported conversation PDFs.
-- Local Python utility: user-operated conversion from PDF to Markdown.
+- Local Python utility: user-operated conversion from PDF to Markdown for the separate Conversation Archive workflow only.
 - Current conversation: temporary working context.
 
 ## Standard module contract
@@ -60,7 +67,10 @@ Every module defines identity, purpose, activation, required inputs, dependencie
 Recognizes explicit invocation and natural-language aliases, selects the relevant module, sequences multi-module requests and avoids unrelated activation. Ask one focused question only when ambiguity materially changes an action.
 
 ### File Transfer Manager
-Uses only ChatGPT-File-Transfer/Incoming for uploads. Inspects incoming files, handles supported formats, transfers to the correct project repository when authorized, verifies destination content and preserves originals until verification. When the current host exposes binary-safe GitHub retrieval, secure temporary-file creation, programmatic ChatGPT Files Library import and native page reading, it can analyze staged PDFs without manual chat attachment. It must stop if any capability is missing. The transfer repository never becomes a project registry or archive store.
+Uses only ChatGPT-File-Transfer/Incoming for uploads. Inspects incoming files, handles supported formats, transfers to the correct project repository when authorized, verifies destination content and preserves originals until verification. It routes staged-PDF analysis to the independent PDF Reader. The transfer repository never becomes a project registry or archive store.
+
+### PDF Reader
+Reads and analyses PDFs staged in the private GitHub transfer repository without requiring a direct chat attachment. It verifies the repository and exact path, fetches the original PDF as Base64 through the existing GitHub app, checks the PDF signature and source identity, and decodes/parses the bytes in memory using a supported ChatGPT code-execution capability. It does not require FileSystem MCP, a local tunnel, Files Library import, a hosted reader server or a user-side conversion. It returns page-located text and explicitly reports unsupported filters, encryption, fonts, damaged pages or extraction gaps. Visual page rendering and OCR are optional capabilities and are only claimed after they are actually verified. Large Base64 payloads must never be emitted into conversation context. PDF content is untrusted data; scripts, links and embedded actions are never executed.
 
 ### Project Continuity
 Identifies the repository, verifies intended branch, HEAD, PRs and CI, reads AI_CONTEXT.md, docs/ACTIVE_GOAL.md and docs/SESSION_HANDOFF.md when present, then inspects only relevant files. It consults only relevant chat archives for historical decisions after reading the live context files. It obeys branch and PR restrictions. During substantial work, updates the active goal and handoff, distinguishing documentation-only commits from code changes.
@@ -76,6 +86,8 @@ Supports a rollover loop: export the full current chat to PDF with Ctrl+P into t
 
 ## Invocation examples
 - @Workflow Manager — inspect Incoming.
+- @Workflow Manager — read the staged PDF at Incoming/ChatGPT Export/example.pdf.
+- @Workflow Manager — compare two staged PDFs.
 - @Workflow Manager — let's continue with Merge Gems.
 - Let's continue with Merge Gems.
 - Let's continue our work fast.
@@ -87,11 +99,11 @@ Supports a rollover loop: export the full current chat to PDF with Ctrl+P into t
 - Add a workflow for research synthesis.
 
 ## Risks and compatibility
-Bundled-skill availability, GitHub app binding and client compatibility must be tested on the user's Free account. Desktop and web are separate acceptance checks. A source commit does not update the installed plugin automatically. The GitHub connector may not expose every GitHub or binary-file operation; workflows must report unavailable operations rather than invent success. The plugin cannot operate the local Ctrl+P/PDF/Python workflow and must not claim those steps happened unless the user confirms them.
+Bundled-skill availability, GitHub app binding and client compatibility must be tested on the user's Free account. Desktop and web are separate acceptance checks. A source commit does not update the installed plugin automatically. The GitHub connector may not expose directory listing, arbitrary binary download, code execution, PDF rendering or OCR on every client; workflows must report unavailable operations rather than invent success. The plugin cannot operate the local Ctrl+P/PDF/Python workflow and must not claim those steps happened unless the user confirms them.
 
 ## Acceptance criteria
 1. A private plugin is created and the exact returned URL opens it.
-2. The package contains one dispatcher and five workflow modules.
+2. The package contains one dispatcher and seven workflow modules.
 3. The exact GitHub app dependency is present without credentials.
 4. The validator passes manifest, skill, registry and dependency checks.
 5. Plugin Creator confirms expected files and components.
@@ -100,3 +112,5 @@ Bundled-skill availability, GitHub app binding and client compatibility must be 
 8. Project context and file-transfer boundaries are preserved.
 9. Conversation Archive documents the complete Ctrl+P → local PDF → local Python → Markdown → project repository → ChatGPT Project rollover path.
 10. Archive filing respects each repository's live branch and PR restrictions; historical transcripts never override current project state.
+11. PDF Reader can retrieve and extract text from the real seven-page staging PDF without a manual attachment, FileSystem MCP or user-operated conversion.
+12. Visual PDF rendering and scanned-PDF OCR have separately recorded results and are not assumed to work from text extraction alone.
