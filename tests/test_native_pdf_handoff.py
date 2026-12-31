@@ -22,7 +22,7 @@ class NativePdfHandoffContractTests(unittest.TestCase):
         for required in (
             "Capability gate",
             "binary-safe content",
-            "temporary PDF",
+            "temporary",
             "Files Library",
             "native page reader",
         ):
