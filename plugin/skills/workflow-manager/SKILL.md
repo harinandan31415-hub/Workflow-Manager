@@ -1,6 +1,6 @@
 ---
 name: workflow-manager
-description: Use when the user explicitly invokes Workflow Manager, asks to run or manage one of their reusable workflows, or gives a workflow command that needs routing to File Transfer, PDF Reader, Project Continuity, Goal Manager, Conversation Archive or Workflow Authoring.
+description: Use when the user explicitly invokes Workflow Manager, asks to run or manage one of their reusable workflows, or gives a workflow command that needs routing to File Transfer, Project Continuity, Goal Manager, Conversation Archive or Workflow Authoring.
 ---
 
 # Workflow Manager Core
@@ -17,18 +17,17 @@ Do not activate for an unrelated request merely because it mentions GitHub, file
 Use the user's current message and relevant conversation context. Identify the requested outcome, target project or repository if applicable, and whether the user asked for inspection, modification, transfer, archiving or goal management. Do not ask the user to repeat facts already supplied.
 
 ## Dependencies
-No external tool is required for dispatch. A workflow that needs GitHub must use the existing connected GitHub app and verify that the necessary operations are available before acting. PDF Reader additionally requires an in-memory code-execution capability in the active ChatGPT runtime; it does not use FileSystem MCP or assume Files Library import. Conversation Archive also includes user-operated browser and local Python steps; do not imply that the plugin can execute them.
+No external tool is required for dispatch. A workflow that needs GitHub must use the existing connected GitHub app and verify that the necessary operations are available before acting. Conversation Archive also includes user-operated browser and local Python steps; do not imply that the plugin can execute them.
 
 ## Procedure
 1. Resolve the user's desired outcome, not just isolated keywords.
 2. Select one or more modules from the registry:
    - File Transfer Manager: uploads in ChatGPT-File-Transfer, Incoming inspection, repository housekeeping or file transfers.
-   - PDF Reader (`pdf-reader`): read, search, summarize, compare or visually inspect PDFs stored in ChatGPT-File-Transfer without a manual chat attachment. Use File Transfer Manager first only when a path or repository detail needs resolving.
    - Project Continuity: resume a named project, inspect project state, retrieve live context or continue development from GitHub.
    - Goal Manager: set, inspect, pause, resume, change or complete a project goal.
    - Conversation Archive: export the current chat, convert a PDF to Markdown using the user's local tool, file the transcript in the project repository, or prepare for a context-window rollover.
    - Workflow Authoring: design, add, revise, test or register a reusable workflow module.
-3. For a request spanning modules, sequence them. A staged-PDF read may use File Transfer Manager to resolve the exact path, then PDF Reader to retrieve and parse the original bytes. A rollover request may use Conversation Archive first to preserve history, then Project Continuity and Goal Manager in the next chat. Resuming a project with an established active goal uses Project Continuity first, then Goal Manager. Do not run unrelated modules.
+3. For a request spanning modules, sequence them. A rollover request may use Conversation Archive first to preserve history, then Project Continuity and Goal Manager in the next chat. Resuming a project with an established active goal uses Project Continuity first, then Goal Manager. Do not run unrelated modules.
 4. Follow the selected module's full procedure and constraints. Shared evidence and data-boundary rules are in references/shared-rules.md.
 5. If the request is ambiguous and different interpretations would materially change a repository edit, transfer, archive destination or other side effect, ask one focused question. Otherwise use the narrowest reasonable interpretation and state assumptions.
 6. Report what was inspected, what changed, what was verified, and what remains unverified.
@@ -38,7 +37,6 @@ No external tool is required for dispatch. A workflow that needs GitHub must use
 - Never claim an action succeeded until the tool result confirms it.
 - Never invent unavailable tools, repository content, branch names, permissions, test results or CI status.
 - Do not claim to press Ctrl+P, inspect local folders or execute local Python unless a verified tool supports the operation.
-- PDF Reader must not use FileSystem MCP or emit large Base64 into the conversation.
 - Keep project context and historical chat archives in the relevant project's own repository.
 - ChatGPT-File-Transfer is exclusively a file-transfer repository, not a project registry or chat archive store.
 - Respect all project-specific branch and pull-request restrictions.

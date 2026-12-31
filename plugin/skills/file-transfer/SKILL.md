@@ -15,18 +15,18 @@ Activate for commands such as:
 - “Move this file to the Merge Gems repo.”
 - “Prepare this result in Outgoing.”
 
-Do not activate merely because a project contains files, or when a user uploads a normal ChatGPT attachment for immediate analysis. PDF content analysis is owned by the separate PDF Reader module.
+Do not activate merely because a project contains files, or when a user uploads a normal ChatGPT attachment for immediate analysis.
 
 ## Inputs
 Determine whether the user wants an inventory, content inspection, transformation, transfer to another repository, organization, or a prepared download. If the user says only that files were uploaded, inspect and summarize Incoming without guessing a destination.
 
 ## Dependencies
-Use the connected GitHub app. The current staging repository is `harinandan31415-hub/ChatGPT-File-Transfer`, default branch `main`. Verify live repository metadata and folder contents before acting. Use only supported connector operations; large and binary files may require a different method. Staged-PDF reading is delegated to PDF Reader and uses binary-safe GitHub retrieval plus in-memory processing when the current host exposes the required code-execution capability. It does not require FileSystem MCP or assume Files Library import.
+Use the connected GitHub app. The current staging repository is `harinandan31415-hub/ChatGPT-File-Transfer`, default branch `main`. Verify live repository metadata and folder contents before acting. Use only supported connector operations; large and binary files may require a different method.
 
 ## Procedure
 1. Fetch repository metadata and verify that `main` is the default branch. Read the live repository README when its folder rules or process matter.
 2. List `Incoming/` when a supported directory-listing action is available. If not, use only a path already supplied by the user or recovered from reliable current conversation context; never guess a filename.
-3. For each file, identify its path, type, size if available, and whether its contents are readable through the connector. For a staged PDF content request, route to `plugin/skills/pdf-reader/SKILL.md`; do not attempt to import it through FileSystem MCP or dump Base64 into the conversation.
+3. For each file, identify its path, type, size if available, and whether its contents are readable through the connector. For unsupported binary document formats, report that the connector cannot provide readable contents; do not guess or convert them through an unrelated workflow.
 4. Flag likely secrets or credentials. Do not reproduce them in chat or copy them into another repository; ask the user to remove or rotate exposed credentials where appropriate.
 5. If the request is inspection only, report the inventory and findings. Do not move, rename, delete, or transfer files without an instruction or a clearly established housekeeping step.
 6. For requested processing, use `Working/` when an intermediate copy or transformed result is needed. Preserve the original upload.
@@ -45,7 +45,7 @@ Use the connected GitHub app. The current staging repository is `harinandan31415
 - Never store secrets in the staging repository.
 
 ## Validation
-For a transfer, verify destination repository, branch, path, commit result, and fetched destination content. If the connector cannot fetch/compare the relevant format, report the transfer as unverified. For organization, re-list affected folders and verify the resulting paths. For PDF analysis, follow the PDF Reader's evidence and reporting requirements.
+For a transfer, verify destination repository, branch, path, commit result, and fetched destination content. If the connector cannot fetch/compare the relevant format, report the transfer as unverified. For organization, re-list affected folders and verify the resulting paths. For unsupported binary formats, report the precise connector limitation and do not claim content inspection.
 
 ## Completion
 Report files inspected, paths changed, destination repository/branch, verification evidence, and any unsupported formats or blockers. Keep originals unless they were safely moved after successful verification.

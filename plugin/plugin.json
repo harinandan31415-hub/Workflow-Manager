@@ -27,12 +27,11 @@
   "keywords": [
     "workflows",
     "github",
-    "pdf-reader",
     "productivity",
     "project-continuity",
     "goals",
     "conversation-archive"
   ],
   "name": "workflow-manager",
-  "version": "0.3.1"
+  "version": "0.4.0"
 }
