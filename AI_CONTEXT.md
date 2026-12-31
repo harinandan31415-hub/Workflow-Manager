@@ -16,14 +16,14 @@ Maintain the modular private Workflow Manager plugin and make its reusable workf
 - One dispatcher skill plus independent workflow skills.
 - Exact existing GitHub connector binding lives in plugin/.app.json; never store credentials.
 - Existing plugin URL and release IDs are recorded in docs/SESSION_HANDOFF.md.
-- Installed plugin version is 0.3.0; current release ID is splugrel_6b36848192908191878328232659268e.
+- Installed plugin version is 0.3.1; current release ID is splugrel_6b369176580c8191a2107a8f54e0efa2.
 - A GitHub source commit does not update the installed plugin; update the release explicitly and verify file ingestion.
 - CI lives in .github/workflows/validate.yml and must configure Git SHA-256 object format before checkout.
 
 ## Modules
 - workflow-manager: routing and shared behavior.
 - file-transfer: dedicated ChatGPT-File-Transfer repository only; handles repository intake, inventory and transfers.
-- pdf-reader: reads and analyses PDFs directly from private GitHub staging using the existing GitHub app and in-memory PDF processing; does not depend on FileSystem MCP or manual chat attachments.
+- pdf-reader: reads and analyses PDFs directly from private GitHub staging using the existing GitHub app and in-memory PDF processing; preflights same-operation binary processing before fetch; does not depend on FileSystem MCP or manual chat attachments.
 - project-continuity: resumes work from each project's own GitHub repository.
 - goal-manager: one active GitHub-backed goal per project.
 - workflow-authoring: creates future modules using core/WORKFLOW_CONTRACT.md.
@@ -34,7 +34,7 @@ Maintain the modular private Workflow Manager plugin and make its reusable workf
 - Use the existing connected GitHub app to fetch an exact repository path as Base64, then decode and parse the original bytes in memory in a supported ChatGPT code-execution environment without emitting the Base64 into the conversation.
 - Keep parsing in memory. Do not require FileSystem MCP, Files Library import, a local tunnel, a hosted MCP backend, or user-side conversion.
 - PDF text extraction was verified on the seven-page staged PDF named in docs/ACTIVE_GOAL.md on 2026-12-31. The exact source byte count, GitHub blob SHA and page-extraction scope are recorded there.
-- Fresh ChatGPT web acceptance is verified: the installed plugin listed all seven workflows and completed an explicit staged-PDF text-reading request without a direct attachment. A subsequent desktop PDF test successfully fetched the private GitHub blob but could not decode/parse it in the available execution environment without moving large Base64 into ordinary conversation context; the run stopped safely. Full desktop reading, visual page rendering and scanned-PDF OCR remain unverified.
+- Fresh ChatGPT web acceptance is verified for 0.3.0: the installed plugin listed all seven workflows and completed an explicit staged-PDF text-reading request without a direct attachment. A subsequent desktop 0.3.0 test fetched the private GitHub blob but could not decode/parse it safely. Source 0.3.1 and the installed 0.3.1 package now require a same-operation capability preflight before fetch. The fresh-desktop expected-stop behavior and full desktop parsing remain unverified. Visual page rendering and scanned-PDF OCR remain unverified.
 - If the active runtime cannot safely retrieve and parse the binary in memory, stop. Never dump large Base64 into conversation context or guess a substitute file path.
 
 ## Standard conversation rollover
@@ -66,9 +66,11 @@ The local PDF export and Python conversion are user-operated. The plugin cannot 
 Run `python -m unittest discover -s tests -v` and `python tests/validate_plugin.py`.
 
 ## Current PDF Reader acceptance
-- The existing private personal plugin was updated to 0.3.0; Plugin Creator read-back confirms seven skills, 18 files, and zero missing or size-limited paths.
-- A fresh ChatGPT web conversation listed all seven workflows and exposed the exact `skills://plugins/workflow-manager/pdf-reader` URI. In a subsequent explicit request, the installed plugin fetched and processed the staged seven-page PDF in memory, returning page-by-page summaries and extraction diagnostics without a direct attachment. This is user-observed web end-to-end acceptance. The desktop test fetched the same exact private blob and confirmed it was not an LFS pointer, but execution stopped before decoding/parsing because no safe same-call in-memory processing route was available in that desktop run.
-- GitHub Actions run 53000687770 passed on source/test checkpoint `bae2847a7d222cfa5ad91a1220455a939a9aeb12afd99110d7c835a03fd2d84a`: 22 tests and the structural validator passed.
+- The existing private personal plugin was updated to 0.3.1; Plugin Creator read-back confirms seven workflows, 18 files, zero missing paths and zero size-limited paths. Both manifests report 0.3.1, and the PDF Reader preflight skill/reference are present.
+- A fresh ChatGPT web conversation listed all seven workflows and exposed the exact `skills://plugins/workflow-manager/pdf-reader` URI. In a subsequent explicit request, the installed 0.3.0 plugin fetched and processed the staged seven-page PDF in memory, returning page-by-page summaries and extraction diagnostics without a direct attachment. This is user-observed web end-to-end acceptance. The desktop 0.3.0 test fetched the same exact private blob and confirmed it was not an LFS pointer, but execution stopped before decoding/parsing. Version 0.3.1 adds a same-operation capability preflight before fetch; a fresh client smoke test is still required to confirm the updated runtime behavior.
+- GitHub Actions run `53000687770` passed on source/test checkpoint `bae2847a7d222cfa5ad91a1220455a939a9aeb12afd99110d7c835a03fd2d84a`: 22 tests and the structural validator passed.
+- Preflight regression RED run `53008123049` failed as expected because the new preflight section was absent.
+- Final 0.3.1 source run `53008642073` passed on HEAD `b808a0931ce803449260dd5228e8ecd116cc87fdb806811822c0ae8159719188`: 23 tests and the structural validator passed.
 - Actions run `53001587984` passed on documentation-only HEAD `8d317453b32491ae5cf1e2b76b987a91c945f30b0e5045fd42ee2efb4489e0d4`: 22 unit tests and the structural validator passed.
 - Latest Actions run `53004446758` passed on documentation-only HEAD `266714218f44bc7e280bea5a785f3092f7bd434f6222d6dbc544e72f3334d8df`: 22 unit tests and the structural validator passed.
-- Visual PDF page rendering and scanned-PDF OCR remain unverified.
+- Visual PDF page rendering and scanned-PDF OCR remain unverified. The current conversation's skill-resource cache did not refresh after plugin update, despite Plugin Creator confirming package ingestion; verify the updated skill in a fresh chat.
