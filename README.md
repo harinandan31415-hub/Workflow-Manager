@@ -11,7 +11,7 @@ A modular private ChatGPT plugin for discovering and running reusable workflows 
 - Plugin ID: `plugins_6b33a684ab38819197166667addf3e1a`
 - Plugin URL: https://chatgpt.com/plugins/plugins_6b33a684ab38819197166667addf3e1a
 
-The 0.4.0 package removes the staged-PDF reading workflow. The plugin ID, personal scope, private audience, existing GitHub app binding and default prompts are preserved. Source commits still require a separate plugin release.
+Version 0.4.0 contains six independent workflows. The plugin ID, personal scope, private audience, existing GitHub app binding and default prompts are preserved. Source commits still require a separate plugin release.
 
 ## Modules
 

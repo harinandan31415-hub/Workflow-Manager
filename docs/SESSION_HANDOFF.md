@@ -6,23 +6,24 @@ Updated: 2026-12-31
 - Repository: https://github.com/harinandan31415-hub/Workflow-Manager
 - Default branch: `main`.
 - Working branch: `feature/workflow-manager-v0.1`.
-- Baseline HEAD before this cleanup: `e95f69f45953fffe26945568658bd783afe29feceebbb8c86ec2d30f170b58d6`.
-- `main`: `043961bfe8500adfb6a3b99f22f33750eca70ffd0f83e49a2a855bce5a446185`; do not modify it.
+- Implementation commit: `cc51f4757fac6052e8c8805d2f1d3d4bb580a22f8d0a93aa5c90ee2c2551edbf`.
+- The implementation commit is followed by a documentation-only finalization commit containing this handoff and active-goal update.
+- `main` remained at `043961bfe8500adfb6a3b99f22f33750eca70ffd0f83e49a2a855bce5a446185`; it was not modified.
 - No pull requests were open at the last repository check.
-- Source changes remain on the feature branch until the user explicitly chooses integration.
+- Continue source work only on `feature/workflow-manager-v0.1` until the user explicitly chooses integration.
 
 ## Repository visibility
-GitHub reports `harinandan31415-hub/Workflow-Manager` as PUBLIC (verified 2026-12-31). No visibility change was made. The installed plugin remains PRIVATE; do not add secrets or confidential content to the source repository.
+GitHub reports `harinandan31415-hub/Workflow-Manager` as PUBLIC (verified 2026-12-31). No visibility change was made. The installed plugin is PRIVATE. Do not add secrets or confidential content to the source repository.
 
 ## Installed private plugin
 - Name: Workflow Manager
 - Plugin ID: `plugins_6b33a684ab38819197166667addf3e1a`
 - URL: https://chatgpt.com/plugins/plugins_6b33a684ab38819197166667addf3e1a
-- Existing version: 0.3.1
-- Existing release ID: `splugrel_6b369176580c8191a2107a8f54e0efa2`
+- Installed version: 0.4.0
+- Current release ID: `splugrel_6b369d786cdc8191a541b0d95a9be096`
 - Scope: USER
 - Discoverability: PRIVATE
-- Target update: 0.4.0, preserving the plugin ID, scope, audience, GitHub binding and established default prompts.
+- Existing GitHub app connection and default prompts are preserved.
 
 ## Module inventory
 1. `workflow-manager` — central dispatcher and shared conventions.
@@ -42,31 +43,35 @@ GitHub reports `harinandan31415-hub/Workflow-Manager` as PUBLIC (verified 2026-1
 
 The plugin does not press Ctrl+P, inspect local folders or run the local converter. These steps remain user-operated.
 
-## Current cleanup scope
-- Keep the six workflows above independent and registered consistently.
-- Remove retired module files, references, dispatcher routes, File Transfer delegation, manifest keywords and dedicated activation/test cases.
-- Preserve ordinary GitHub file-transfer behavior and the separate local conversation-archive process.
-- Preserve `plugin/.app.json` and the existing GitHub app binding.
-- Update source manifests and the installed package to 0.4.0.
-- Do not modify the original files in ChatGPT-File-Transfer.
+## Source cleanup summary
+- Removed obsolete module files and references from the current source tree.
+- Updated the dispatcher, canonical registry, packaged registry, File Transfer guidance and activation matrix to the six-workflow architecture.
+- Updated source manifests to 0.4.0 and removed the retired module's package keyword.
+- Updated README, architecture, AI context, active goal and handoff.
+- Preserved the existing GitHub app dependency, all unrelated workflow modules and Conversation Archive.
+- The installed package now has 16 files across six skill directories; no obsolete module paths, missing paths or size-limited paths were reported by Plugin Creator.
 
 ## Validation and CI
-- The repository uses SHA-256 Git object IDs; CI must configure `git config --global init.defaultObjectFormat sha256` before checkout.
-- Earlier 0.3.1 source validation passed 23 unit tests and the structural validator on its recorded checkpoint. That result does not validate the current cleanup.
-- Run the current unit tests and `python tests/validate_plugin.py` after the source change.
-- Check current CI for the exact resulting HEAD. Never report old CI as validation of this change.
-- Plugin Creator read-back must confirm six skill directories, no missing paths, no size-limited paths, and unchanged plugin identity/scope/audience.
+- Repository uses SHA-256 Git object IDs; CI configures `git config --global init.defaultObjectFormat sha256` before checkout.
+- Implementation commit: `cc51f4757fac6052e8c8805d2f1d3d4bb580a22f8d0a93aa5c90ee2c2551edbf`.
+- GitHub Actions run 53016098640: completed successfully on that exact commit. The `Unit tests and plugin structure` job succeeded, including both `Run unit tests` and `Validate plugin package` steps.
+- Plugin Creator read-back confirmed version 0.4.0, the unchanged plugin ID, USER scope, PRIVATE discoverability, six skill directories, 16 files, no missing paths and no size-limited paths.
+- Both packaged manifests report version 0.4.0. The GitHub app binding and default prompts are preserved.
+- This validates source CI and package ingestion. It does not independently validate a new-chat UI activation or every client.
 
 ## Transfer repository boundary
 - Repository: `harinandan31415-hub/ChatGPT-File-Transfer`, private, default branch `main`.
-- The user's staged source files remain in `Incoming/ChatGPT Export/`.
-- This task only confirmed the target upload's path and repository metadata. It did not fetch the PDF bytes, modify the upload, move it, or create a converted copy.
+- The target upload remains at `Incoming/ChatGPT Export/Build PDF Exporter Extension — PDF (Our Tool 2).pdf`.
+- Verified metadata: 382,839 bytes; GitHub blob SHA `81a1bafac118765238ea1200c86d1b7cabe65413fdbc5dd1540336b7d65fb98c`.
+- This task verified its repository path and metadata only. It did not fetch its binary bytes, analyse its contents, convert it, move it or modify it.
 - ChatGPT-File-Transfer remains exclusively for file exchange; never use it as project context or archive storage.
 
 ## Current checkpoint
-- Source HEAD before cleanup: `e95f69f45953fffe26945568658bd783afe29feceebbb8c86ec2d30f170b58d6`.
-- Final source commit and updated installed release ID must be recorded after the changes and validations complete.
+- Implementation commit: `cc51f4757fac6052e8c8805d2f1d3d4bb580a22f8d0a93aa5c90ee2c2551edbf`.
+- CI run: 53016098640 — success.
+- Installed plugin version: 0.4.0.
+- Installed release: `splugrel_6b369d786cdc8191a541b0d95a9be096`.
 - `main` remains untouched.
 
 ## Next action
-Finish the source cleanup on `feature/workflow-manager-v0.1`, run the test suite and structural validator, update the existing private plugin to 0.4.0, verify its inventory, then replace this handoff's provisional checkpoint with the exact final commit and release identifiers.
+No outstanding source or package cleanup remains. For future project work, resume from live GitHub state and this repository's current AI context, active goal and handoff.

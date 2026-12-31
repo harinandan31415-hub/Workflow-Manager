@@ -41,7 +41,6 @@ Use the connected GitHub app. The current staging repository is `harinandan31415
 - Preserve originals until the destination copy is verified.
 - Clarify ambiguous filename conflicts and potentially destructive cleanup.
 - Do not claim binary transfer support unless the tool path is available and verified.
-- Do not claim a staged PDF is attached to the active conversation when it was only fetched for in-memory analysis.
 - Never store secrets in the staging repository.
 
 ## Validation
