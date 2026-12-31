@@ -86,7 +86,7 @@ class PdfReaderWorkflowTests(unittest.TestCase):
 
     def test_manifest_version_changes_and_existing_prompts_are_preserved(self) -> None:
         manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
-        self.assertEqual(manifest["version"], "0.3.0")
+        self.assertEqual(manifest["version"], "0.3.1")
         prompts = manifest["extensions"]["com.openai"]["interface"]["defaultPrompt"]
         self.assertEqual(prompts, [
             "Help me choose and run a workflow.",
