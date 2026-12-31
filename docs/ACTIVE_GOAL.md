@@ -55,7 +55,7 @@ Maintain and validate the private modular ChatGPT Workflow Manager plugin, inclu
 ## Current checkpoint
 - Repository: harinandan31415-hub/Workflow-Manager
 - Working branch: feature/workflow-manager-v0.1
-- Source HEAD before this context-maintenance commit: c9683f328ffbafc77c6d965ea92cebbe8ad1e054b6ca9956fc47a1552332fafe
+- Source HEAD immediately before the native-PDF integration documentation refresh: 6f836960db0255b0a3ee171d42f33a3651a8d3e2da65b3f748181c61c13c9fce
 - main remains at: 043961bfe8500adfb6a3b99f22f33750eca70ffd0f83e49a2a855bce5a446185
 - Installed plugin ID: plugins_6b33a684ab38819197166667addf3e1a
 - Installed version: 0.2.0
