@@ -8,6 +8,7 @@ Updated: 2026-12-31
 - Working branch for this extension: feature/workflow-manager-v0.1.
 - Main remained unchanged at 043961bfe8500adfb6a3b99f22f33750eca70ffd0f83e49a2a855bce5a446185.
 - Source implementation branch before this PDF handoff change: c9683f328ffbafc77c6d965ea92cebbe8ad1e054b6ca9956fc47a1552332fafe.
+- Verified feature-branch tip immediately before this handoff refresh: 6f836960db0255b0a3ee171d42f33a3651a8d3e2da65b3f748181c61c13c9fce.
 - Latest PDF handoff source commit at the time of this update: 53b9e78f3c26236a852772953c1ae7d51a4aac76a35b85c8c14779e0777bc327.
 - The extension is intentionally developed on the feature branch; do not move main without the user's explicit integration decision.
 - Visibility: private.
