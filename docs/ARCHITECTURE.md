@@ -60,7 +60,7 @@ Every module defines identity, purpose, activation, required inputs, dependencie
 Recognizes explicit invocation and natural-language aliases, selects the relevant module, sequences multi-module requests and avoids unrelated activation. Ask one focused question only when ambiguity materially changes an action.
 
 ### File Transfer Manager
-Uses only ChatGPT-File-Transfer/Incoming for uploads. Inspects incoming files, handles supported formats, transfers to the correct project repository when authorized, verifies destination content and preserves originals until verification. The transfer repository never becomes a project registry or archive store.
+Uses only ChatGPT-File-Transfer/Incoming for uploads. Inspects incoming files, handles supported formats, transfers to the correct project repository when authorized, verifies destination content and preserves originals until verification. When the current host exposes binary-safe GitHub retrieval, secure temporary-file creation, programmatic ChatGPT Files Library import and native page reading, it can analyze staged PDFs without manual chat attachment. It must stop if any capability is missing. The transfer repository never becomes a project registry or archive store.
 
 ### Project Continuity
 Identifies the repository, verifies intended branch, HEAD, PRs and CI, reads AI_CONTEXT.md, docs/ACTIVE_GOAL.md and docs/SESSION_HANDOFF.md when present, then inspects only relevant files. It consults only relevant chat archives for historical decisions after reading the live context files. It obeys branch and PR restrictions. During substantial work, updates the active goal and handoff, distinguishing documentation-only commits from code changes.
