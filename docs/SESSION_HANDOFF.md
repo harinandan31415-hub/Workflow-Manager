@@ -7,7 +7,7 @@ Updated: 2026-12-31
 - Default branch: `main`.
 - Working branch: `feature/workflow-manager-v0.1`.
 - Implementation commit: `cc51f4757fac6052e8c8805d2f1d3d4bb580a22f8d0a93aa5c90ee2c2551edbf`.
-- The implementation commit is followed by a documentation-only finalization commit containing this handoff and active-goal update.
+- Documentation-only finalization commits: `9db4695500284c4b529b495f21198716b2e19db5cadd5c76d1a2789787d3d26f` records the final active goal and handoff; `66b2d67319d71a65d2469cef7240121cc69e543cf08b783a9c103cc421c27112` harmonizes the architecture document with the six-workflow 0.4.0 package.
 - `main` remained at `043961bfe8500adfb6a3b99f22f33750eca70ffd0f83e49a2a855bce5a446185`; it was not modified.
 - No pull requests were open at the last repository check.
 - Continue source work only on `feature/workflow-manager-v0.1` until the user explicitly chooses integration.

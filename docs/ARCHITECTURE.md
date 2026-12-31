@@ -1,7 +1,7 @@
 # Workflow Manager — Architecture and Design
 
 Date: 2026-12-31
-Status: six-workflow package implemented, validated in CI and released as private plugin version 0.4.0.
+Status: staged-PDF reading capability removed from the source package and installed release; six workflows remain.
 
 ## Intent
 
@@ -68,7 +68,7 @@ Recognizes explicit invocation and natural-language aliases, selects the relevan
 
 ### File Transfer Manager
 
-Uses only ChatGPT-File-Transfer/Incoming for uploads. Inspects supported repository metadata and readable file information, handles transfers to the correct project repository when authorized, verifies destination content and preserves originals until verification. It does not act as a general document parser or claim to read unsupported binary formats. The transfer repository never becomes a project registry or archive store.
+Uses only ChatGPT-File-Transfer/Incoming for uploads. Inspects supported repository metadata and readable file information, handles transfers to the correct project repository when authorized, verifies destination content and preserves originals until verification. It does not parse private staged PDFs or claim to read unsupported binary formats. The transfer repository never becomes a project registry or archive store.
 
 ### Project Continuity
 
