@@ -1,7 +1,7 @@
 # Workflow Manager — Architecture and Design
 
 Date: 2026-12-31
-Status: six-workflow package implemented, validated in CI and released as private plugin version 0.4.0.
+Status: six-workflow package implemented, validated in CI and released as private plugin version 0.4.1.
 
 ## Intent
 

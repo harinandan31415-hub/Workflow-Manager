@@ -5,13 +5,14 @@ A modular private ChatGPT plugin for discovering and running reusable workflows 
 ## Installed private plugin
 
 - Plugin: Workflow Manager
-- Latest package version: 0.4.0
+- Latest package version: 0.4.1
 - Scope: personal (USER)
 - Discoverability: PRIVATE
 - Plugin ID: `plugins_6b33a684ab38819197166667addf3e1a`
 - Plugin URL: https://chatgpt.com/plugins/plugins_6b33a684ab38819197166667addf3e1a
+- Current release ID: `splugrel_6b369e5bb58881919dd9c7e4b4be4593`
 
-Version 0.4.0 contains six independent workflows. The plugin ID, personal scope, private audience, existing GitHub app binding and default prompts are preserved. Source commits still require a separate plugin release.
+Version 0.4.1 contains six independent workflows. The plugin ID, personal scope, private audience, existing GitHub app binding and default prompts are preserved. Source commits still require a separate plugin release.
 
 ## Modules
 
@@ -49,7 +50,7 @@ The validator uses only the Python standard library. GitHub Actions runs both co
 
 ## Client compatibility
 
-Successful plugin packaging does not prove that the plugin can be invoked in every ChatGPT plan or client. Verify regular ChatGPT web and desktop separately; record observed outcomes in `docs/ACTIVE_GOAL.md` and `docs/SESSION_HANDOFF.md`. The plugin does not process PDFs directly from the private staging repository. Conversation Archive's PDF export and conversion steps remain user-operated.
+Successful plugin packaging does not prove that the plugin can be invoked in every ChatGPT plan or client. Verify regular ChatGPT web and desktop separately; record observed outcomes in `docs/ACTIVE_GOAL.md` and `docs/SESSION_HANDOFF.md`. File-transfer content inspection is limited to what the connected GitHub operations can return as readable text. Conversation Archive's local export and conversion steps remain user-operated.
 
 ## Source repository visibility
 

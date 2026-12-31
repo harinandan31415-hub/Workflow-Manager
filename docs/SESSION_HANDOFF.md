@@ -7,7 +7,7 @@ Updated: 2026-12-31
 - Default branch: `main`.
 - Working branch: `feature/workflow-manager-v0.1`.
 - Implementation commit: `cc51f4757fac6052e8c8805d2f1d3d4bb580a22f8d0a93aa5c90ee2c2551edbf`.
-- Documentation-only finalization commits: `9db4695500284c4b529b495f21198716b2e19db5cadd5c76d1a2789787d3d26f` records the final active goal and handoff; `66b2d67319d71a65d2469cef7240121cc69e543cf08b783a9c103cc421c27112` harmonizes the architecture document with the six-workflow 0.4.0 package.
+- Documentation-only finalization commits: `9db4695500284c4b529b495f21198716b2e19db5cadd5c76d1a2789787d3d26f` records the final active goal and handoff; `66b2d67319d71a65d2469cef7240121cc69e543cf08b783a9c103cc421c27112` harmonizes the architecture document with the six-workflow 0.4.1 package.
 - `main` remained at `043961bfe8500adfb6a3b99f22f33750eca70ffd0f83e49a2a855bce5a446185`; it was not modified.
 - No pull requests were open at the last repository check.
 - Continue source work only on `feature/workflow-manager-v0.1` until the user explicitly chooses integration.
@@ -19,8 +19,8 @@ GitHub reports `harinandan31415-hub/Workflow-Manager` as PUBLIC (verified 2026-1
 - Name: Workflow Manager
 - Plugin ID: `plugins_6b33a684ab38819197166667addf3e1a`
 - URL: https://chatgpt.com/plugins/plugins_6b33a684ab38819197166667addf3e1a
-- Installed version: 0.4.0
-- Current release ID: `splugrel_6b369d786cdc8191a541b0d95a9be096`
+- Installed version: 0.4.1
+- Current release ID: `splugrel_6b369e5bb58881919dd9c7e4b4be4593`
 - Scope: USER
 - Discoverability: PRIVATE
 - Existing GitHub app connection and default prompts are preserved.
@@ -46,7 +46,7 @@ The plugin does not press Ctrl+P, inspect local folders or run the local convert
 ## Source cleanup summary
 - Removed obsolete module files and references from the current source tree.
 - Updated the dispatcher, canonical registry, packaged registry, File Transfer guidance and activation matrix to the six-workflow architecture.
-- Updated source manifests to 0.4.0 and removed the retired module's package keyword.
+- Updated source manifests to 0.4.1 and removed the retired module's package keyword.
 - Updated README, architecture, AI context, active goal and handoff.
 - Preserved the existing GitHub app dependency, all unrelated workflow modules and Conversation Archive.
 - The installed package now has 16 files across six skill directories; no obsolete module paths, missing paths or size-limited paths were reported by Plugin Creator.
@@ -55,8 +55,8 @@ The plugin does not press Ctrl+P, inspect local folders or run the local convert
 - Repository uses SHA-256 Git object IDs; CI configures `git config --global init.defaultObjectFormat sha256` before checkout.
 - Implementation commit: `cc51f4757fac6052e8c8805d2f1d3d4bb580a22f8d0a93aa5c90ee2c2551edbf`.
 - GitHub Actions run 53016098640: completed successfully on that exact commit. The `Unit tests and plugin structure` job succeeded, including both `Run unit tests` and `Validate plugin package` steps.
-- Plugin Creator read-back confirmed version 0.4.0, the unchanged plugin ID, USER scope, PRIVATE discoverability, six skill directories, 16 files, no missing paths and no size-limited paths.
-- Both packaged manifests report version 0.4.0. The GitHub app binding and default prompts are preserved.
+- Plugin Creator read-back confirmed version 0.4.1, the unchanged plugin ID, USER scope, PRIVATE discoverability, six skill directories, 16 files, no missing paths and no size-limited paths.
+- Both packaged manifests report version 0.4.1. The GitHub app binding and default prompts are preserved.
 - This validates source CI and package ingestion. It does not independently validate a new-chat UI activation or every client.
 
 ## Transfer repository boundary
@@ -69,8 +69,8 @@ The plugin does not press Ctrl+P, inspect local folders or run the local convert
 ## Current checkpoint
 - Implementation commit: `cc51f4757fac6052e8c8805d2f1d3d4bb580a22f8d0a93aa5c90ee2c2551edbf`.
 - CI run: 53016098640 — success.
-- Installed plugin version: 0.4.0.
-- Installed release: `splugrel_6b369d786cdc8191a541b0d95a9be096`.
+- Installed plugin version: 0.4.1.
+- Installed release: `splugrel_6b369e5bb58881919dd9c7e4b4be4593`.
 - `main` remains untouched.
 
 ## Next action

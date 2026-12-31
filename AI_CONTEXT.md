@@ -16,8 +16,8 @@ Maintain the modular private Workflow Manager plugin and make its reusable workf
 - One dispatcher skill plus six independent workflow skills.
 - The exact existing GitHub connector binding lives in `plugin/.app.json`; never store credentials.
 - A GitHub source commit does not update the installed plugin; update the release explicitly and verify file ingestion.
-- Installed package version: 0.4.0.
-- Current installed release ID: `splugrel_6b369d786cdc8191a541b0d95a9be096`.
+- Installed package version: 0.4.1.
+- Current installed release ID: `splugrel_6b369e5bb58881919dd9c7e4b4be4593`.
 - CI lives in `.github/workflows/validate.yml` and must configure Git SHA-256 object format before checkout.
 
 ## Modules
