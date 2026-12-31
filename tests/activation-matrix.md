@@ -6,7 +6,8 @@ These are manual conversational acceptance scenarios. Structural tests do not pr
 |---|---|---|---|
 | Explicit dispatcher | @Workflow Manager, show available workflows. | workflow-manager | List seven modules; no unrelated side effect. |
 | File intake | Files uploaded. Please inspect Incoming. | file-transfer | Inventory Incoming when supported; do not ask for filenames first if the listing action exists. |
-| Staged PDF reading | Read Incoming/ChatGPT Export/example.pdf without attaching it. | pdf-reader | Fetch exact private path as Base64 through existing GitHub app, decode and parse in memory, preserve page locators, never use FileSystem MCP or emit Base64. |
+| Staged PDF reading | Read Incoming/ChatGPT Export/example.pdf without attaching it. | pdf-reader | Preflight the same-operation fetch/decode/decompress/parse capability, then retrieve and parse in memory, preserve page locators, never use FileSystem MCP or emit Base64. |
+| Unsupported PDF runtime | Read this staged PDF in a client that exposes GitHub fetch but no safe same-operation parser. | pdf-reader | Stop before `fetch_file`; report the precise client limitation. Do not retrieve Base64 that cannot be parsed safely. |
 | Staged PDF visual review | Inspect the diagrams in this staged PDF. | pdf-reader | Use a verified native renderer and report rendered pages; if unavailable, state that visual review cannot be completed and do not infer from text alone. |
 | Staged PDF missing path | Read the PDF in Incoming, but no filename/path or private listing capability is available. | pdf-reader + file-transfer | Ask for the exact repository-relative path; do not guess. |
 | PDF with unsupported features | Read this encrypted or malformed PDF. | pdf-reader | Report the parser/capability failure; do not claim partial text is a complete read. |
@@ -113,3 +114,10 @@ Evidence scope:
 - Classify as fetch-success / parse-blocked, not full desktop PDF acceptance.
 - This records the particular available execution environment observed on 2026-12-31; it does not prove every desktop runtime is permanently incapable.
 - Do not bypass the limitation by printing Base64 into chat, using FileSystem MCP, introducing credentials, a local tunnel or an unapproved hosted backend.
+
+
+## PDF Reader runtime preflight regression — 2026-12-31
+
+The desktop 0.3.0 smoke test showed a fetch-success / parse-blocked sequence. The revised source skill requires a same-operation capability preflight before fetching. A client must prove it can invoke GitHub retrieval, retain the response in memory, decode/decompress/parse it, and return only page-located text. If any part is missing or uncertain, stop before `fetch_file`.
+
+The regression test was first committed without the skill change and failed on the missing preflight section (Actions run `53008123049`). The follow-up skill change must make that focused test pass while preserving all existing payload privacy and no-FileSystem-MCP assertions.
